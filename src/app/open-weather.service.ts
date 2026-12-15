@@ -58,15 +58,10 @@ export class OpenWeatherService {
 
   constructor(private http: HttpClient) { }
 
-  appId = "3266f6cee43fd792d469b260301721c1";
-  googleKey = "AIzaSyBe1z7-kcsUos92LHb3Qfq_km1WVLFrdtE";
 
   getDataByGeopoint(lng: number, lat: number) {
     // let date = new Date();
     // return combineLatest(
-    //   // this.http.get(`http://api.openweathermap.org/pollution/v1/o3/${lat},${lng}/2019Z.json?appid=${this.appId}`),
-    //   this.http.get(`http://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${this.appId}`),
-    //   this.http.get(`https://maps.googleapis.com/maps/api/elevation/json?locations=${lat},${lng}&key=${this.googleKey}`),
     // ).pipe(
     //   map(data => {
     //     // console.log(data);
@@ -74,7 +69,6 @@ export class OpenWeatherService {
     //   }
     //   )) as Observable<WeatherData>;
 
-    // // this.http.get("https://maps.googleapis.com/maps/api/elevation/json?locations=${lat},&key=${this.googleKey}");
     return this.http.get(`https://bakero.herokuapp.com/api/data?lng=${lng}&lat=${lat}`) as Observable<Data>;
   }
 }

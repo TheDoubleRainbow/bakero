@@ -37,7 +37,7 @@ import { AnswerPopupComponent } from './answer-popup/answer-popup.component';
     BrowserModule,
     AppRoutingModule,
     AgmCoreModule.forRoot({
-      apiKey: 'AIzaSyBe1z7-kcsUos92LHb3Qfq_km1WVLFrdtE',
+      apiKey: (window as Window & { BAKERO_GOOGLE_MAPS_API_KEY?: string }).BAKERO_GOOGLE_MAPS_API_KEY || '',
       libraries: ['geometry'],
     }),
     FormsModule,

@@ -45,7 +45,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<agm-map [latitude]=\"mapData.lat\" [longitude]=\"mapData.lng\" mapTypeId=\"satellite\" [zoom]=\"zoom\"\n  (mapClick)=\"setMarker($event.coords.lat, $event.coords.lng)\">\n  <agm-marker [latitude]=\"marker?.lat\" [longitude]=\"marker?.lng\">\n  </agm-marker>\n</agm-map>");
+/* harmony default export */ __webpack_exports__["default"] = ("<agm-map [latitude]=\"mapData.lat\" [longitude]=\"mapData.lng\" mapTypeId=\"satellite\" [zoom]=\"zoom\"\n  (mapClick)=\"setMarker($event.coords.lat, $event.coords.lng)\">\n  <agm-marker *ngIf=\"marker?.lat && marker?.lng\" [latitude]=\"marker?.lat\" [longitude]=\"marker?.lng\">\n  </agm-marker>\n</agm-map>");
 
 /***/ }),
 
@@ -58,7 +58,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<div *ngIf=\"stats.display\" class=\"stats\">\n  <div class=\"stats__item\">\n    <span>Stats in selected point:</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Temperature:</span> <span class=\"stats__value\">{{stats.temp}}</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Pressure:</span> <span class=\"stats__value\">{{stats.pressure}}</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Humidity:</span> <span class=\"stats__value\">{{stats.humidity}}%</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Elevation:</span> <span class=\"stats__value\">{{stats.elevation}}m</span>\n  </div>\n</div>");
+/* harmony default export */ __webpack_exports__["default"] = ("<div *ngIf=\"stats.display\" class=\"stats\">\n  <div class=\"stats__item\">\n    <span>Stats in selected point:</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Temperature:</span> <span class=\"stats__value\">{{(stats.temp*1 - 273.15).toFixed(1)}} &#176;C</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Pressure:</span> <span class=\"stats__value\">{{stats.pressure}} hPa</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Humidity:</span> <span class=\"stats__value\">{{stats.humidity}} %</span>\n  </div>\n  <div class=\"stats__item\">\n    <span>Elevation:</span> <span class=\"stats__value\">{{stats.elevation}} m</span>\n  </div>\n</div>");
 
 /***/ }),
 
@@ -71,7 +71,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"popup-wrap\">\n  <div class=\"popup\">\n    <div class=\"map\">\n      <agm-map [latitude]=\"popupData.right.lat\" [longitude]=\"popupData.right.lng\" mapTypeId=\"hybrid\" [zoom]=\"4\">\n        <agm-marker [latitude]=\"popupData.right.lat\" [longitude]=\"popupData.right.lng\"></agm-marker>\n        <agm-marker [latitude]=\"popupData.user.lat\" [longitude]=\"popupData.user.lng\"></agm-marker>\n      </agm-map>\n    </div>\n    <div class=\"score\">\n      <span class=\"score-text\">Your score is</span> {{popupData.score}}\n    </div>\n    <div class=\"controls\">\n      <button (click)=\"nextLevel()\" class=\"next-round-btn\">\n        Next round\n      </button>\n    </div>\n  </div>\n</div>");
+/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"popup-wrap\">\n  <div class=\"popup\">\n    <div class=\"map\">\n      <agm-map [latitude]=\"popupData.right.lat\" [longitude]=\"popupData.right.lng\" mapTypeId=\"hybrid\" [zoom]=\"4\">\n        <agm-marker [latitude]=\"popupData.right.lat\" [longitude]=\"popupData.right.lng\" title=\"Right\"></agm-marker>\n        <agm-marker [latitude]=\"popupData.user.lat\" [longitude]=\"popupData.user.lng\" title=\"Your\"></agm-marker>\n        <agm-polyline strokeColor=\"red\">\n          <agm-polyline-point [latitude]=\"popupData.right.lat\" [longitude]=\"popupData.right.lng\"> </agm-polyline-point>\n          <agm-polyline-point [latitude]=\"popupData.user.lat\" [longitude]=\"popupData.user.lng\"> </agm-polyline-point>\n        </agm-polyline>\n      </agm-map>\n    </div>\n    <div *ngIf=\"!end\" class=\"score\">\n      <span class=\"score-text\">{{username}}, your score is</span> {{popupData.score}}\n    </div>\n    <div *ngIf=\"end\" class=\"score\">\n      <span class=\"score-text\">{{username}}, your final score is</span> {{totalScore}}\n    </div>\n    <div class=\"controls\">\n      <button *ngIf=\"!end\" (click)=\"nextLevel()\" class=\"next-round-btn\">\n        Next round\n      </button>\n      <button *ngIf=\"end\" (click)=\"newGame()\" class=\"next-round-btn\">\n        Play new game\n      </button>\n    </div>\n  </div>\n</div>");
 
 /***/ }),
 
@@ -97,7 +97,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"game\">\n    <app-answer-popup *ngIf=\"showAnswerModal\" (onNextLevel)=\"onNextRound()\" [popupData]=\"{right: {lat: round.latitude*1, lng: round.longitude*1}, user: userPoint, score: score}\" ></app-answer-popup>\n    <app-header></app-header>\n    <div class=\"game-container\">\n        <div class=\"game__question\">\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Surface photo\n                </div>\n                <div class=\"block__content\">\n                    <app-question-image [img]=\"'./../../assets/img/' + round.photo\"></app-question-image>\n                </div>\n            </div>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Satellite photo\n                </div>\n                <div class=\"block__content\">\n                    <app-question-map [mapData]=\"{lat: round.latitude*1, lng: round.longitude*1}\"></app-question-map>\n                </div>\n            </div>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Stats\n                </div>\n                <div class=\"block__content\">\n                    <app-question-stats [stats]=\"stats\"></app-question-stats>\n                </div>\n            </div>\n        </div>\n        <div class=\"game__answer\">\n            <app-answer-marker-stats [stats]=\"markerStats\"></app-answer-marker-stats>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Map to answer\n                </div>\n                <div class=\"block__content\">\n                    <app-answer-map (onMapClick)=\"onAnsverMapClick($event)\"></app-answer-map>\n                </div>\n            </div>\n            <app-answer-button (click)=\"answer()\" [disabled]=\"answerDisabled\"></app-answer-button>\n        </div>\n    </div>\n</div>");
+/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"game\">\n    <app-answer-popup *ngIf=\"showAnswerModal\" (onNewGame)=\"onNewGame()\" (onNextLevel)=\"onNextRound()\" [end] = \"gameEnd\" [popupData]=\"{right: {lat: round.latitude*1, lng: round.longitude*1}, user: userPoint, score: score}\" [totalScore] = \"totalScore\" ></app-answer-popup>\n    <app-header [totalScore] = \"totalScore\"></app-header>\n    <div class=\"game-container\">\n        <div class=\"game__question\">\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Surface photo\n                </div>\n                <div class=\"block__content\">\n                    <app-question-image [img]=\"'./../../assets/img/' + round.photo\"></app-question-image>\n                </div>\n            </div>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Satellite photo\n                </div>\n                <div class=\"block__content\">\n                    <app-question-map [mapData]=\"{lat: round.latitude*1, lng: round.longitude*1}\"></app-question-map>\n                </div>\n            </div>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Stats\n                </div>\n                <div class=\"block__content\">\n                    <app-question-stats [stats]=\"stats\"></app-question-stats>\n                </div>\n            </div>\n        </div>\n        <div class=\"game__answer\">\n            <app-answer-marker-stats [stats]=\"markerStats\"></app-answer-marker-stats>\n            <div class=\"game__block block\">\n                <div class=\"block__title\">\n                    Map to answer\n                </div>\n                <div class=\"block__content\">\n                    <app-answer-map [marker]=\"userPoint\" (onMapClick)=\"onAnsverMapClick($event)\"></app-answer-map>\n                </div>\n            </div>\n            <app-answer-button (click)=\"answer()\" [disabled]=\"answerDisabled\"></app-answer-button>\n        </div>\n    </div>\n</div>");
 
 /***/ }),
 
@@ -110,7 +110,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"header\">\n    <div class=\"header-container\">\n        <div class=\"header__logo-wrap\">\n            <img class=\"header__logo\" src=\"./../../assets/img/logo.svg\">\n        </div>\n        <div class=\"header__user-data\">\n            <div class=\"header__score-wrap\">\n                <span class=\"header__score-label\">Your score:</span> <span> 4502</span>\n            </div>\n            <div class=\"header__user\">\n                <span>{{user.name}}</span>\n            </div>\n        </div>\n    </div>\n</div>");
+/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"header\">\n  <div class=\"header-container\">\n    <div class=\"header__logo-wrap\">\n      <img class=\"header__logo\" src=\"./../../assets/img/logo.svg\">\n    </div>\n    <div class=\"header__user-data\">\n      <div class=\"header__score-wrap\">\n        <span class=\"header__score-label\">Round:</span> <span> {{currentRondNumber}}/{{roundsTotalNumber}}</span>\n      </div>\n      <div class=\"header__score-wrap\">\n        <span class=\"header__score-label\">Your score:</span> <span> {{totalScore}}</span>\n      </div>\n      <div class=\"header__user\">\n        <span>{{user?.name}}</span>\n      </div>\n    </div>\n  </div>\n</div>");
 
 /***/ }),
 
@@ -149,7 +149,7 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"stats\">\n    <div class=\"stats__item\">\n        <span>Temperature:</span> <span class=\"stats__value\">{{stats.temp}}</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Pressure:</span> <span class=\"stats__value\">{{stats.pressure}}</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Humidity:</span> <span class=\"stats__value\">{{stats.humidity}}%</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Elevation:</span> <span class=\"stats__value\">{{stats.elevation}}m</span>\n    </div>\n</div>");
+/* harmony default export */ __webpack_exports__["default"] = ("<div class=\"stats\">\n    <div class=\"stats__item\">\n        <span>Temperature:</span> <span class=\"stats__value\">{{(stats.temp*1 - 273.15).toFixed(1)}} &#176;C</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Pressure:</span> <span class=\"stats__value\">{{stats.pressure}} hPa</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Humidity:</span> <span class=\"stats__value\">{{stats.humidity}} %</span>\n    </div>\n    <div class=\"stats__item\">\n        <span>Elevation:</span> <span class=\"stats__value\">{{stats.elevation}} m</span>\n    </div>\n</div>");
 
 /***/ }),
 
@@ -404,7 +404,7 @@ function __importDefault(mod) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".button {\n  background: #F91010;\n  border: none;\n  color: white;\n  padding: 8px;\n  font-size: 18px;\n  border-radius: 5px;\n  width: 100%;\n  cursor: pointer;\n}\n\n.button:disabled {\n  background: #373737;\n  color: #555555;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9hbnN3ZXItYnV0dG9uL2Fuc3dlci1idXR0b24uY29tcG9uZW50LnNjc3MiLCJhbnN3ZXItYnV0dG9uL2Fuc3dlci1idXR0b24uY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxtQkFBQTtFQUNBLFlBQUE7RUFDQSxZQUFBO0VBQ0EsWUFBQTtFQUNBLGVBQUE7RUFDQSxrQkFBQTtFQUNBLFdBQUE7RUFDQSxlQUFBO0FDQ0o7O0FERUE7RUFDSSxtQkFBQTtFQUNBLGNBQUE7QUNDSiIsImZpbGUiOiJhbnN3ZXItYnV0dG9uL2Fuc3dlci1idXR0b24uY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuYnV0dG9uIHtcbiAgICBiYWNrZ3JvdW5kOiAjRjkxMDEwO1xuICAgIGJvcmRlcjogbm9uZTtcbiAgICBjb2xvcjogd2hpdGU7XG4gICAgcGFkZGluZzogOHB4O1xuICAgIGZvbnQtc2l6ZTogMThweDtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xufVxuXG4uYnV0dG9uOmRpc2FibGVkIHtcbiAgICBiYWNrZ3JvdW5kOiAjMzczNzM3O1xuICAgIGNvbG9yOiAjNTU1NTU1O1xufSIsIi5idXR0b24ge1xuICBiYWNrZ3JvdW5kOiAjRjkxMDEwO1xuICBib3JkZXI6IG5vbmU7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgcGFkZGluZzogOHB4O1xuICBmb250LXNpemU6IDE4cHg7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgd2lkdGg6IDEwMCU7XG4gIGN1cnNvcjogcG9pbnRlcjtcbn1cblxuLmJ1dHRvbjpkaXNhYmxlZCB7XG4gIGJhY2tncm91bmQ6ICMzNzM3Mzc7XG4gIGNvbG9yOiAjNTU1NTU1O1xufSJdfQ== */");
+/* harmony default export */ __webpack_exports__["default"] = (".button {\n  background: #F91010;\n  border: none;\n  color: white;\n  padding: 8px;\n  font-size: 18px;\n  border-radius: 5px;\n  width: 100%;\n  cursor: pointer;\n}\n\n.button:disabled {\n  background: #373737;\n  color: #555555;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvYW5zd2VyLWJ1dHRvbi9DOlxcVXNlcnNcXDE2bWJjXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxcY29kZXgtdGhlLWRvdWJsZS1yYWluYm93LXNlY3VyaXR5LTAxYTI3YjQxXFxiYWtlcm8vc3JjXFxhcHBcXGFuc3dlci1idXR0b25cXGFuc3dlci1idXR0b24uY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2Fuc3dlci1idXR0b24vYW5zd2VyLWJ1dHRvbi5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLG1CQUFBO0VBQ0EsWUFBQTtFQUNBLFlBQUE7RUFDQSxZQUFBO0VBQ0EsZUFBQTtFQUNBLGtCQUFBO0VBQ0EsV0FBQTtFQUNBLGVBQUE7QUNDSjs7QURFQTtFQUNJLG1CQUFBO0VBQ0EsY0FBQTtBQ0NKIiwiZmlsZSI6InNyYy9hcHAvYW5zd2VyLWJ1dHRvbi9hbnN3ZXItYnV0dG9uLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLmJ1dHRvbiB7XG4gICAgYmFja2dyb3VuZDogI0Y5MTAxMDtcbiAgICBib3JkZXI6IG5vbmU7XG4gICAgY29sb3I6IHdoaXRlO1xuICAgIHBhZGRpbmc6IDhweDtcbiAgICBmb250LXNpemU6IDE4cHg7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGN1cnNvcjogcG9pbnRlcjtcbn1cblxuLmJ1dHRvbjpkaXNhYmxlZCB7XG4gICAgYmFja2dyb3VuZDogIzM3MzczNztcbiAgICBjb2xvcjogIzU1NTU1NTtcbn0iLCIuYnV0dG9uIHtcbiAgYmFja2dyb3VuZDogI0Y5MTAxMDtcbiAgYm9yZGVyOiBub25lO1xuICBjb2xvcjogd2hpdGU7XG4gIHBhZGRpbmc6IDhweDtcbiAgZm9udC1zaXplOiAxOHB4O1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIHdpZHRoOiAxMDAlO1xuICBjdXJzb3I6IHBvaW50ZXI7XG59XG5cbi5idXR0b246ZGlzYWJsZWQge1xuICBiYWNrZ3JvdW5kOiAjMzczNzM3O1xuICBjb2xvcjogIzU1NTU1NTtcbn0iXX0= */");
 
 /***/ }),
 
@@ -453,7 +453,7 @@ AnswerButtonComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("agm-map {\n  height: 650px;\n  width: 780px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9hbnN3ZXItbWFwL2Fuc3dlci1tYXAuY29tcG9uZW50LnNjc3MiLCJhbnN3ZXItbWFwL2Fuc3dlci1tYXAuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDQyxhQUFBO0VBQ0EsWUFBQTtBQ0NEIiwiZmlsZSI6ImFuc3dlci1tYXAvYW5zd2VyLW1hcC5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbImFnbS1tYXAge1xuIGhlaWdodDogNjUwcHg7XG4gd2lkdGg6IDc4MHB4O1xufSIsImFnbS1tYXAge1xuICBoZWlnaHQ6IDY1MHB4O1xuICB3aWR0aDogNzgwcHg7XG59Il19 */");
+/* harmony default export */ __webpack_exports__["default"] = ("agm-map {\n  height: 685px;\n  width: 780px;\n}\n@media screen and (max-width: 1190px) {\n  agm-map {\n    width: auto;\n    max-width: 700px;\n    height: 350px;\n  }\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvYW5zd2VyLW1hcC9DOlxcVXNlcnNcXDE2bWJjXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxcY29kZXgtdGhlLWRvdWJsZS1yYWluYm93LXNlY3VyaXR5LTAxYTI3YjQxXFxiYWtlcm8vc3JjXFxhcHBcXGFuc3dlci1tYXBcXGFuc3dlci1tYXAuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2Fuc3dlci1tYXAvYW5zd2VyLW1hcC5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGFBQUE7RUFDQSxZQUFBO0FDQ0o7QURDSTtFQUpKO0lBS1EsV0FBQTtJQUNBLGdCQUFBO0lBQ0EsYUFBQTtFQ0VOO0FBQ0YiLCJmaWxlIjoic3JjL2FwcC9hbnN3ZXItbWFwL2Fuc3dlci1tYXAuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyJhZ20tbWFwIHtcbiAgICBoZWlnaHQ6IDY4NXB4O1xuICAgIHdpZHRoOiA3ODBweDtcbiAgICBcbiAgICBAbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiAxMTkwcHgpIHtcbiAgICAgICAgd2lkdGg6IGF1dG87XG4gICAgICAgIG1heC13aWR0aDogNzAwcHg7XG4gICAgICAgIGhlaWdodDogMzUwcHg7XG4gICAgfVxufSIsImFnbS1tYXAge1xuICBoZWlnaHQ6IDY4NXB4O1xuICB3aWR0aDogNzgwcHg7XG59XG5AbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiAxMTkwcHgpIHtcbiAgYWdtLW1hcCB7XG4gICAgd2lkdGg6IGF1dG87XG4gICAgbWF4LXdpZHRoOiA3MDBweDtcbiAgICBoZWlnaHQ6IDM1MHB4O1xuICB9XG59Il19 */");
 
 /***/ }),
 
@@ -489,8 +489,6 @@ let AnswerMapComponent = class AnswerMapComponent {
         this.marker = { lat, lng };
         this.onMapClick.emit({ lat, lng });
     }
-    initMap() {
-    }
     ngOnInit() {
     }
 };
@@ -503,6 +501,9 @@ tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Output"])()
 ], AnswerMapComponent.prototype, "onMapClick", void 0);
+tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
+    Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Input"])()
+], AnswerMapComponent.prototype, "marker", void 0);
 AnswerMapComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Component"])({
         selector: 'app-answer-map',
@@ -524,7 +525,7 @@ AnswerMapComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".stats {\n  position: absolute;\n  width: 250px;\n  top: 28px;\n  left: 530px;\n  background: #373737;\n  border-radius: 5px;\n  z-index: 20;\n  padding: 0 15px 15px 15px;\n}\n.stats__item {\n  margin-top: 15px;\n  display: flex;\n  justify-content: space-between;\n}\n.stats__value {\n  width: 30%;\n  text-align: left;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9hbnN3ZXItbWFya2VyLXN0YXRzL2Fuc3dlci1tYXJrZXItc3RhdHMuY29tcG9uZW50LnNjc3MiLCJhbnN3ZXItbWFya2VyLXN0YXRzL2Fuc3dlci1tYXJrZXItc3RhdHMuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxrQkFBQTtFQUNBLFlBQUE7RUFDQSxTQUFBO0VBQ0EsV0FBQTtFQUNBLG1CQUFBO0VBQ0Esa0JBQUE7RUFDQSxXQUFBO0VBQ0EseUJBQUE7QUNDSjtBREFJO0VBQ0ksZ0JBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNFUjtBRENJO0VBQ0ksVUFBQTtFQUNBLGdCQUFBO0FDQ1IiLCJmaWxlIjoiYW5zd2VyLW1hcmtlci1zdGF0cy9hbnN3ZXItbWFya2VyLXN0YXRzLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLnN0YXRzIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgd2lkdGg6IDI1MHB4O1xuICAgIHRvcDogMjhweDtcbiAgICBsZWZ0OiA1MzBweDtcbiAgICBiYWNrZ3JvdW5kOiAjMzczNzM3O1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICB6LWluZGV4OiAyMDtcbiAgICBwYWRkaW5nOiAwIDE1cHggMTVweCAxNXB4O1xuICAgICZfX2l0ZW0ge1xuICAgICAgICBtYXJnaW4tdG9wOiAxNXB4O1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG4gICAgfVxuXG4gICAgJl9fdmFsdWUge1xuICAgICAgICB3aWR0aDogMzAlO1xuICAgICAgICB0ZXh0LWFsaWduOiBsZWZ0O1xuICAgIH1cbn0iLCIuc3RhdHMge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHdpZHRoOiAyNTBweDtcbiAgdG9wOiAyOHB4O1xuICBsZWZ0OiA1MzBweDtcbiAgYmFja2dyb3VuZDogIzM3MzczNztcbiAgYm9yZGVyLXJhZGl1czogNXB4O1xuICB6LWluZGV4OiAyMDtcbiAgcGFkZGluZzogMCAxNXB4IDE1cHggMTVweDtcbn1cbi5zdGF0c19faXRlbSB7XG4gIG1hcmdpbi10b3A6IDE1cHg7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2Vlbjtcbn1cbi5zdGF0c19fdmFsdWUge1xuICB3aWR0aDogMzAlO1xuICB0ZXh0LWFsaWduOiBsZWZ0O1xufSJdfQ== */");
+/* harmony default export */ __webpack_exports__["default"] = (".stats {\n  position: absolute;\n  width: 250px;\n  top: 28px;\n  left: 0px;\n  background: #1212128f;\n  border-radius: 5px;\n  z-index: 10;\n  padding: 0 15px 15px 15px;\n}\n.stats__item {\n  margin-top: 15px;\n  display: flex;\n  justify-content: space-between;\n}\n.stats__value {\n  width: 30%;\n  text-align: left;\n}\n@media screen and (max-width: 800px) {\n  .stats {\n    font-size: 11px;\n    line-height: 1.2;\n  }\n  .stats__item {\n    margin-top: 5px;\n  }\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvYW5zd2VyLW1hcmtlci1zdGF0cy9DOlxcVXNlcnNcXDE2bWJjXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxcY29kZXgtdGhlLWRvdWJsZS1yYWluYm93LXNlY3VyaXR5LTAxYTI3YjQxXFxiYWtlcm8vc3JjXFxhcHBcXGFuc3dlci1tYXJrZXItc3RhdHNcXGFuc3dlci1tYXJrZXItc3RhdHMuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2Fuc3dlci1tYXJrZXItc3RhdHMvYW5zd2VyLW1hcmtlci1zdGF0cy5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGtCQUFBO0VBQ0EsWUFBQTtFQUNBLFNBQUE7RUFDQSxTQUFBO0VBQ0EscUJBQUE7RUFDQSxrQkFBQTtFQUNBLFdBQUE7RUFDQSx5QkFBQTtBQ0NKO0FEQUk7RUFDSSxnQkFBQTtFQUNBLGFBQUE7RUFDQSw4QkFBQTtBQ0VSO0FEQ0k7RUFDSSxVQUFBO0VBQ0EsZ0JBQUE7QUNDUjtBREVJO0VBcEJKO0lBcUJRLGVBQUE7SUFDQSxnQkFBQTtFQ0NOO0VEQU07SUFDSSxlQUFBO0VDRVY7QUFDRiIsImZpbGUiOiJzcmMvYXBwL2Fuc3dlci1tYXJrZXItc3RhdHMvYW5zd2VyLW1hcmtlci1zdGF0cy5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5zdGF0cyB7XG4gICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgIHdpZHRoOiAyNTBweDtcbiAgICB0b3A6IDI4cHg7XG4gICAgbGVmdDogMHB4O1xuICAgIGJhY2tncm91bmQ6ICMxMjEyMTI4ZjtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgei1pbmRleDogMTA7XG4gICAgcGFkZGluZzogMCAxNXB4IDE1cHggMTVweDtcbiAgICAmX19pdGVtIHtcbiAgICAgICAgbWFyZ2luLXRvcDogMTVweDtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuICAgIH1cblxuICAgICZfX3ZhbHVlIHtcbiAgICAgICAgd2lkdGg6IDMwJTtcbiAgICAgICAgdGV4dC1hbGlnbjogbGVmdDtcbiAgICB9XG5cbiAgICBAbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiA4MDBweCkge1xuICAgICAgICBmb250LXNpemU6IDExcHg7XG4gICAgICAgIGxpbmUtaGVpZ2h0OiAxLjI7XG4gICAgICAgICZfX2l0ZW0ge1xuICAgICAgICAgICAgbWFyZ2luLXRvcDogNXB4O1xuICAgICAgICB9XG4gICAgfVxufSIsIi5zdGF0cyB7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgd2lkdGg6IDI1MHB4O1xuICB0b3A6IDI4cHg7XG4gIGxlZnQ6IDBweDtcbiAgYmFja2dyb3VuZDogIzEyMTIxMjhmO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIHotaW5kZXg6IDEwO1xuICBwYWRkaW5nOiAwIDE1cHggMTVweCAxNXB4O1xufVxuLnN0YXRzX19pdGVtIHtcbiAgbWFyZ2luLXRvcDogMTVweDtcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xufVxuLnN0YXRzX192YWx1ZSB7XG4gIHdpZHRoOiAzMCU7XG4gIHRleHQtYWxpZ246IGxlZnQ7XG59XG5AbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiA4MDBweCkge1xuICAuc3RhdHMge1xuICAgIGZvbnQtc2l6ZTogMTFweDtcbiAgICBsaW5lLWhlaWdodDogMS4yO1xuICB9XG4gIC5zdGF0c19faXRlbSB7XG4gICAgbWFyZ2luLXRvcDogNXB4O1xuICB9XG59Il19 */");
 
 /***/ }),
 
@@ -571,7 +572,7 @@ AnswerMarkerStatsComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".popup {\n  position: absolute;\n  top: calc(50% - 230px);\n  left: calc(50% - 400px);\n  width: 800px;\n  background: #1F1F1F;\n  border-radius: 5px;\n  color: white;\n  overflow: hidden;\n  box-shadow: 0px 0px 50px #333;\n}\n\n.score {\n  margin: 20px 0;\n  text-align: center;\n  font-size: 20px;\n}\n\n.score-text {\n  color: #BFBFBF;\n}\n\n.controls {\n  text-align: center;\n}\n\n.next-round-btn {\n  background-color: #F91010;\n  border: none;\n  border-radius: 10px;\n  color: white;\n  padding: 10px 80px;\n  margin: 10px auto 30px auto;\n}\n\n.popup-wrap {\n  position: absolute;\n  z-index: 20;\n  height: 100vh;\n  width: 100%;\n  background: rgba(100, 100, 100, 0.8);\n}\n\nagm-map {\n  width: 100%;\n  height: 350px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9hbnN3ZXItcG9wdXAvYW5zd2VyLXBvcHVwLmNvbXBvbmVudC5zY3NzIiwiYW5zd2VyLXBvcHVwL2Fuc3dlci1wb3B1cC5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGtCQUFBO0VBQ0Esc0JBQUE7RUFDQSx1QkFBQTtFQUNBLFlBQUE7RUFDQSxtQkFBQTtFQUNBLGtCQUFBO0VBQ0EsWUFBQTtFQUNBLGdCQUFBO0VBQ0EsNkJBQUE7QUNDSjs7QURFQTtFQUNJLGNBQUE7RUFDQSxrQkFBQTtFQUNBLGVBQUE7QUNDSjs7QURFQTtFQUNJLGNBQUE7QUNDSjs7QURFQTtFQUNJLGtCQUFBO0FDQ0o7O0FERUE7RUFDSSx5QkFBQTtFQUNBLFlBQUE7RUFDQSxtQkFBQTtFQUNBLFlBQUE7RUFDQSxrQkFBQTtFQUNBLDJCQUFBO0FDQ0o7O0FERUE7RUFDSSxrQkFBQTtFQUNBLFdBQUE7RUFDQSxhQUFBO0VBQ0EsV0FBQTtFQUNBLG9DQUFBO0FDQ0o7O0FERUE7RUFDSSxXQUFBO0VBQ0EsYUFBQTtBQ0NKIiwiZmlsZSI6ImFuc3dlci1wb3B1cC9hbnN3ZXItcG9wdXAuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIucG9wdXAge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICB0b3A6IGNhbGMoNTAlIC0gMjMwcHgpO1xuICAgIGxlZnQ6IGNhbGMoNTAlIC0gNDAwcHgpO1xuICAgIHdpZHRoOiA4MDBweDtcbiAgICBiYWNrZ3JvdW5kOiAjMUYxRjFGO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICBjb2xvcjogd2hpdGU7XG4gICAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgICBib3gtc2hhZG93OiAwcHggMHB4IDUwcHggIzMzMztcbn1cblxuLnNjb3JlIHtcbiAgICBtYXJnaW46IDIwcHggMDtcbiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgZm9udC1zaXplOiAyMHB4O1xufVxuXG4uc2NvcmUtdGV4dCB7XG4gICAgY29sb3I6ICNCRkJGQkY7XG59XG5cbi5jb250cm9scyB7XG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xufVxuXG4ubmV4dC1yb3VuZC1idG4ge1xuICAgIGJhY2tncm91bmQtY29sb3I6ICNGOTEwMTA7XG4gICAgYm9yZGVyOm5vbmU7XG4gICAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgICBjb2xvcjogd2hpdGU7XG4gICAgcGFkZGluZzogMTBweCA4MHB4O1xuICAgIG1hcmdpbjogMTBweCBhdXRvIDMwcHggYXV0bztcbn1cblxuLnBvcHVwLXdyYXAge1xuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICB6LWluZGV4OiAyMDtcbiAgICBoZWlnaHQ6IDEwMHZoO1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGJhY2tncm91bmQ6IHJnYmEoMTAwLCAxMDAsIDEwMCwgMC44KTtcbn1cblxuYWdtLW1hcCB7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgaGVpZ2h0OiAzNTBweDtcbn0iLCIucG9wdXAge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHRvcDogY2FsYyg1MCUgLSAyMzBweCk7XG4gIGxlZnQ6IGNhbGMoNTAlIC0gNDAwcHgpO1xuICB3aWR0aDogODAwcHg7XG4gIGJhY2tncm91bmQ6ICMxRjFGMUY7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgY29sb3I6IHdoaXRlO1xuICBvdmVyZmxvdzogaGlkZGVuO1xuICBib3gtc2hhZG93OiAwcHggMHB4IDUwcHggIzMzMztcbn1cblxuLnNjb3JlIHtcbiAgbWFyZ2luOiAyMHB4IDA7XG4gIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgZm9udC1zaXplOiAyMHB4O1xufVxuXG4uc2NvcmUtdGV4dCB7XG4gIGNvbG9yOiAjQkZCRkJGO1xufVxuXG4uY29udHJvbHMge1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG59XG5cbi5uZXh0LXJvdW5kLWJ0biB7XG4gIGJhY2tncm91bmQtY29sb3I6ICNGOTEwMTA7XG4gIGJvcmRlcjogbm9uZTtcbiAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgY29sb3I6IHdoaXRlO1xuICBwYWRkaW5nOiAxMHB4IDgwcHg7XG4gIG1hcmdpbjogMTBweCBhdXRvIDMwcHggYXV0bztcbn1cblxuLnBvcHVwLXdyYXAge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHotaW5kZXg6IDIwO1xuICBoZWlnaHQ6IDEwMHZoO1xuICB3aWR0aDogMTAwJTtcbiAgYmFja2dyb3VuZDogcmdiYSgxMDAsIDEwMCwgMTAwLCAwLjgpO1xufVxuXG5hZ20tbWFwIHtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMzUwcHg7XG59Il19 */");
+/* harmony default export */ __webpack_exports__["default"] = (".popup {\n  position: absolute;\n  top: calc(50% - 230px);\n  left: calc(50% - 400px);\n  width: 800px;\n  background: #1F1F1F;\n  border-radius: 5px;\n  color: white;\n  overflow: hidden;\n  box-shadow: 0px 0px 50px #333;\n}\n@media screen and (max-width: 800px) {\n  .popup {\n    width: 100%;\n    left: 0;\n  }\n}\n.score {\n  margin: 20px 0;\n  text-align: center;\n  font-size: 20px;\n}\n.score-text {\n  color: #BFBFBF;\n}\n.controls {\n  text-align: center;\n}\n.next-round-btn {\n  background-color: #F91010;\n  border: none;\n  border-radius: 10px;\n  color: white;\n  padding: 10px 80px;\n  margin: 10px auto 30px auto;\n}\n.popup-wrap {\n  position: absolute;\n  z-index: 20;\n  height: 100vh;\n  width: 100%;\n  background: rgba(100, 100, 100, 0.8);\n}\nagm-map {\n  width: 100%;\n  height: 350px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvYW5zd2VyLXBvcHVwL0M6XFxVc2Vyc1xcMTZtYmNcXEFwcERhdGFcXExvY2FsXFxUZW1wXFxjb2RleC10aGUtZG91YmxlLXJhaW5ib3ctc2VjdXJpdHktMDFhMjdiNDFcXGJha2Vyby9zcmNcXGFwcFxcYW5zd2VyLXBvcHVwXFxhbnN3ZXItcG9wdXAuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2Fuc3dlci1wb3B1cC9hbnN3ZXItcG9wdXAuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxrQkFBQTtFQUNBLHNCQUFBO0VBQ0EsdUJBQUE7RUFDQSxZQUFBO0VBQ0EsbUJBQUE7RUFDQSxrQkFBQTtFQUNBLFlBQUE7RUFDQSxnQkFBQTtFQUNBLDZCQUFBO0FDQ0o7QURDSTtFQVhKO0lBWVEsV0FBQTtJQUNBLE9BQUE7RUNFTjtBQUNGO0FEQ0E7RUFDSSxjQUFBO0VBQ0Esa0JBQUE7RUFDQSxlQUFBO0FDRUo7QURDQTtFQUNJLGNBQUE7QUNFSjtBRENBO0VBQ0ksa0JBQUE7QUNFSjtBRENBO0VBQ0kseUJBQUE7RUFDQSxZQUFBO0VBQ0EsbUJBQUE7RUFDQSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSwyQkFBQTtBQ0VKO0FEQ0E7RUFDSSxrQkFBQTtFQUNBLFdBQUE7RUFDQSxhQUFBO0VBQ0EsV0FBQTtFQUNBLG9DQUFBO0FDRUo7QURDQTtFQUNJLFdBQUE7RUFDQSxhQUFBO0FDRUoiLCJmaWxlIjoic3JjL2FwcC9hbnN3ZXItcG9wdXAvYW5zd2VyLXBvcHVwLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLnBvcHVwIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgdG9wOiBjYWxjKDUwJSAtIDIzMHB4KTtcbiAgICBsZWZ0OiBjYWxjKDUwJSAtIDQwMHB4KTtcbiAgICB3aWR0aDogODAwcHg7XG4gICAgYmFja2dyb3VuZDogIzFGMUYxRjtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG4gICAgY29sb3I6IHdoaXRlO1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG4gICAgYm94LXNoYWRvdzogMHB4IDBweCA1MHB4ICMzMzM7XG5cbiAgICBAbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiA4MDBweCkge1xuICAgICAgICB3aWR0aDogMTAwJTtcbiAgICAgICAgbGVmdDogMDtcbiAgICB9XG59XG5cbi5zY29yZSB7XG4gICAgbWFyZ2luOiAyMHB4IDA7XG4gICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgIGZvbnQtc2l6ZTogMjBweDtcbn1cblxuLnNjb3JlLXRleHQge1xuICAgIGNvbG9yOiAjQkZCRkJGO1xufVxuXG4uY29udHJvbHMge1xuICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbn1cblxuLm5leHQtcm91bmQtYnRuIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjRjkxMDEwO1xuICAgIGJvcmRlcjpub25lO1xuICAgIGJvcmRlci1yYWRpdXM6IDEwcHg7XG4gICAgY29sb3I6IHdoaXRlO1xuICAgIHBhZGRpbmc6IDEwcHggODBweDtcbiAgICBtYXJnaW46IDEwcHggYXV0byAzMHB4IGF1dG87XG59XG5cbi5wb3B1cC13cmFwIHtcbiAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgei1pbmRleDogMjA7XG4gICAgaGVpZ2h0OiAxMDB2aDtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBiYWNrZ3JvdW5kOiByZ2JhKDEwMCwgMTAwLCAxMDAsIDAuOCk7XG59XG5cbmFnbS1tYXAge1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGhlaWdodDogMzUwcHg7XG59IiwiLnBvcHVwIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICB0b3A6IGNhbGMoNTAlIC0gMjMwcHgpO1xuICBsZWZ0OiBjYWxjKDUwJSAtIDQwMHB4KTtcbiAgd2lkdGg6IDgwMHB4O1xuICBiYWNrZ3JvdW5kOiAjMUYxRjFGO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgb3ZlcmZsb3c6IGhpZGRlbjtcbiAgYm94LXNoYWRvdzogMHB4IDBweCA1MHB4ICMzMzM7XG59XG5AbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiA4MDBweCkge1xuICAucG9wdXAge1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGxlZnQ6IDA7XG4gIH1cbn1cblxuLnNjb3JlIHtcbiAgbWFyZ2luOiAyMHB4IDA7XG4gIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgZm9udC1zaXplOiAyMHB4O1xufVxuXG4uc2NvcmUtdGV4dCB7XG4gIGNvbG9yOiAjQkZCRkJGO1xufVxuXG4uY29udHJvbHMge1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG59XG5cbi5uZXh0LXJvdW5kLWJ0biB7XG4gIGJhY2tncm91bmQtY29sb3I6ICNGOTEwMTA7XG4gIGJvcmRlcjogbm9uZTtcbiAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgY29sb3I6IHdoaXRlO1xuICBwYWRkaW5nOiAxMHB4IDgwcHg7XG4gIG1hcmdpbjogMTBweCBhdXRvIDMwcHggYXV0bztcbn1cblxuLnBvcHVwLXdyYXAge1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHotaW5kZXg6IDIwO1xuICBoZWlnaHQ6IDEwMHZoO1xuICB3aWR0aDogMTAwJTtcbiAgYmFja2dyb3VuZDogcmdiYSgxMDAsIDEwMCwgMTAwLCAwLjgpO1xufVxuXG5hZ20tbWFwIHtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMzUwcHg7XG59Il19 */");
 
 /***/ }),
 
@@ -587,10 +588,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "AnswerPopupComponent", function() { return AnswerPopupComponent; });
 /* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tslib */ "./node_modules/tslib/tslib.es6.js");
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ "./node_modules/@angular/core/fesm2015/core.js");
+/* harmony import */ var _game_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../game.service */ "./src/app/game.service.ts");
+
 
 
 let AnswerPopupComponent = class AnswerPopupComponent {
-    constructor() {
+    constructor(gameService) {
+        this.gameService = gameService;
         this.popupData = {
             right: {
                 lat: 40,
@@ -602,20 +606,39 @@ let AnswerPopupComponent = class AnswerPopupComponent {
             },
             score: 0
         };
+        this.end = false;
         this.onNextLevel = new _angular_core__WEBPACK_IMPORTED_MODULE_1__["EventEmitter"]();
+        this.onNewGame = new _angular_core__WEBPACK_IMPORTED_MODULE_1__["EventEmitter"]();
+        this.username = 'Username';
     }
     nextLevel() {
         this.onNextLevel.emit();
     }
+    newGame() {
+        this.onNewGame.emit();
+    }
     ngOnInit() {
+        this.username = this.gameService.getUser().name;
     }
 };
+AnswerPopupComponent.ctorParameters = () => [
+    { type: _game_service__WEBPACK_IMPORTED_MODULE_2__["GameService"] }
+];
 tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Input"])()
 ], AnswerPopupComponent.prototype, "popupData", void 0);
 tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
+    Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Input"])()
+], AnswerPopupComponent.prototype, "end", void 0);
+tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
+    Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Input"])()
+], AnswerPopupComponent.prototype, "totalScore", void 0);
+tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Output"])()
 ], AnswerPopupComponent.prototype, "onNextLevel", void 0);
+tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
+    Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Output"])()
+], AnswerPopupComponent.prototype, "onNewGame", void 0);
 AnswerPopupComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Component"])({
         selector: 'app-answer-popup',
@@ -685,7 +708,7 @@ AppRoutingModule = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJhcHAuY29tcG9uZW50LnNjc3MifQ== */");
+/* harmony default export */ __webpack_exports__["default"] = ("\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiIsImZpbGUiOiJzcmMvYXBwL2FwcC5jb21wb25lbnQuc2NzcyJ9 */");
 
 /***/ }),
 
@@ -788,7 +811,7 @@ AppModule = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
             _angular_platform_browser__WEBPACK_IMPORTED_MODULE_1__["BrowserModule"],
             _app_routing_module__WEBPACK_IMPORTED_MODULE_3__["AppRoutingModule"],
             _agm_core__WEBPACK_IMPORTED_MODULE_4__["AgmCoreModule"].forRoot({
-                apiKey: 'AIzaSyBe1z7-kcsUos92LHb3Qfq_km1WVLFrdtE',
+                apiKey: window.BAKERO_GOOGLE_MAPS_API_KEY || '',
                 libraries: ['geometry'],
             }),
             _angular_forms__WEBPACK_IMPORTED_MODULE_12__["FormsModule"],
@@ -828,17 +851,31 @@ let GameService = class GameService {
         this.user = {
             name: 'Username',
         };
+        this.roundsCount = _assets_places_js__WEBPACK_IMPORTED_MODULE_3__["default"].length;
         this.roundNum = 3;
         this.rounds = [];
         this.round = 0;
         this.gameStarted = false;
+        this.score = 0;
     }
     getUser() {
-        console.log(_assets_places_js__WEBPACK_IMPORTED_MODULE_3__["default"]);
+        if (this.user.name == 'Username' && localStorage.name) {
+            this.setUserName(localStorage.name);
+        }
         return this.user;
     }
     setUserName(name) {
         this.user.name = name;
+        localStorage.name = name;
+    }
+    getScore() {
+        return this.score;
+    }
+    addScore(value) {
+        this.score += value * 1;
+    }
+    nullScore() {
+        this.score = 0;
     }
     makeRounds() {
         this.rounds = [];
@@ -856,9 +893,25 @@ let GameService = class GameService {
     nextRound() {
         this.round++;
     }
+    getCurrentRondNumber() {
+        return this.round + 1;
+    }
+    getRoundsTotalNumber() {
+        return this.rounds.length;
+    }
+    checkEnd() {
+        console.log('round' + this.round, 'rounds: ' + this.roundNum);
+        if (!(this.round < this.roundNum - 1)) {
+            return true;
+        }
+    }
     startGame() {
+        this.roundNum = 3;
+        this.rounds = [];
+        this.round = 0;
         this.router.navigate(['./', 'game']);
         this.makeRounds();
+        this.nullScore();
         this.gameStarted = true;
     }
 };
@@ -884,7 +937,7 @@ GameService = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".game {\n  color: white;\n  background-color: #1F1F1F;\n  min-height: 100vh;\n}\n.game__answer {\n  position: relative;\n}\n.game-container {\n  max-width: 1170px;\n  margin: auto;\n  padding: 40px 0;\n  display: flex;\n  justify-content: space-between;\n}\n.block__content {\n  min-width: 350px;\n  background-color: #373737;\n  border-radius: 5px;\n  margin: 10px 0 15px 0;\n  overflow: hidden;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9nYW1lL2dhbWUuY29tcG9uZW50LnNjc3MiLCJnYW1lL2dhbWUuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxZQUFBO0VBQ0EseUJBQUE7RUFDQSxpQkFBQTtBQ0NKO0FEQ0k7RUFDSSxrQkFBQTtBQ0NSO0FER0E7RUFDSSxpQkFBQTtFQUNBLFlBQUE7RUFDQSxlQUFBO0VBQ0EsYUFBQTtFQUNBLDhCQUFBO0FDQUo7QURJSTtFQUNJLGdCQUFBO0VBQ0EseUJBQUE7RUFDQSxrQkFBQTtFQUNBLHFCQUFBO0VBQ0EsZ0JBQUE7QUNEUiIsImZpbGUiOiJnYW1lL2dhbWUuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuZ2FtZSB7XG4gICAgY29sb3I6IHdoaXRlO1xuICAgIGJhY2tncm91bmQtY29sb3I6ICMxRjFGMUY7XG4gICAgbWluLWhlaWdodDogMTAwdmg7XG5cbiAgICAmX19hbnN3ZXIge1xuICAgICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgfVxufVxuXG4uZ2FtZS1jb250YWluZXIge1xuICAgIG1heC13aWR0aDogMTE3MHB4O1xuICAgIG1hcmdpbjogYXV0bztcbiAgICBwYWRkaW5nOiA0MHB4IDA7XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG59XG5cbi5ibG9jayB7XG4gICAgJl9fY29udGVudCB7XG4gICAgICAgIG1pbi13aWR0aDogMzUwcHg7XG4gICAgICAgIGJhY2tncm91bmQtY29sb3I6ICMzNzM3Mzc7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICAgICAgbWFyZ2luOiAxMHB4IDAgMTVweCAwO1xuICAgICAgICBvdmVyZmxvdzogaGlkZGVuO1xuICAgIH1cbn0iLCIuZ2FtZSB7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzFGMUYxRjtcbiAgbWluLWhlaWdodDogMTAwdmg7XG59XG4uZ2FtZV9fYW5zd2VyIHtcbiAgcG9zaXRpb246IHJlbGF0aXZlO1xufVxuXG4uZ2FtZS1jb250YWluZXIge1xuICBtYXgtd2lkdGg6IDExNzBweDtcbiAgbWFyZ2luOiBhdXRvO1xuICBwYWRkaW5nOiA0MHB4IDA7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2Vlbjtcbn1cblxuLmJsb2NrX19jb250ZW50IHtcbiAgbWluLXdpZHRoOiAzNTBweDtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzM3MzczNztcbiAgYm9yZGVyLXJhZGl1czogNXB4O1xuICBtYXJnaW46IDEwcHggMCAxNXB4IDA7XG4gIG92ZXJmbG93OiBoaWRkZW47XG59Il19 */");
+/* harmony default export */ __webpack_exports__["default"] = (".game {\n  color: white;\n  background-color: #0C0C0C;\n  min-height: 100vh;\n}\n.game__answer {\n  position: relative;\n}\n.game-container {\n  max-width: 1170px;\n  margin: auto;\n  padding: 20px 0;\n  display: flex;\n  justify-content: space-between;\n}\n@media screen and (max-width: 1190px) {\n  .game-container {\n    padding: 20px 5px;\n    flex-direction: column;\n  }\n}\n.block__content {\n  min-width: 350px;\n  background-color: #373737;\n  border-radius: 5px;\n  margin: 10px 0 15px 0;\n  overflow: hidden;\n}\n@media screen and (max-width: 400px) {\n  .block__content {\n    min-width: 200px;\n  }\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvZ2FtZS9DOlxcVXNlcnNcXDE2bWJjXFxBcHBEYXRhXFxMb2NhbFxcVGVtcFxcY29kZXgtdGhlLWRvdWJsZS1yYWluYm93LXNlY3VyaXR5LTAxYTI3YjQxXFxiYWtlcm8vc3JjXFxhcHBcXGdhbWVcXGdhbWUuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2dhbWUvZ2FtZS5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLFlBQUE7RUFDQSx5QkFBQTtFQUNBLGlCQUFBO0FDQ0o7QURDSTtFQUNJLGtCQUFBO0FDQ1I7QURHQTtFQUNJLGlCQUFBO0VBQ0EsWUFBQTtFQUNBLGVBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNBSjtBREVJO0VBUEo7SUFRUSxpQkFBQTtJQUNBLHNCQUFBO0VDQ047QUFDRjtBREdJO0VBQ0ksZ0JBQUE7RUFDQSx5QkFBQTtFQUNBLGtCQUFBO0VBQ0EscUJBQUE7RUFDQSxnQkFBQTtBQ0FSO0FERVE7RUFQSjtJQVFRLGdCQUFBO0VDQ1Y7QUFDRiIsImZpbGUiOiJzcmMvYXBwL2dhbWUvZ2FtZS5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5nYW1lIHtcbiAgICBjb2xvcjogd2hpdGU7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogIzBDMEMwQztcbiAgICBtaW4taGVpZ2h0OiAxMDB2aDtcblxuICAgICZfX2Fuc3dlciB7XG4gICAgICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcbiAgICB9XG59XG5cbi5nYW1lLWNvbnRhaW5lciB7XG4gICAgbWF4LXdpZHRoOiAxMTcwcHg7XG4gICAgbWFyZ2luOiBhdXRvO1xuICAgIHBhZGRpbmc6IDIwcHggMDtcbiAgICBkaXNwbGF5OiBmbGV4O1xuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcblxuICAgIEBtZWRpYSBzY3JlZW4gYW5kIChtYXgtd2lkdGg6IDExOTBweCkge1xuICAgICAgICBwYWRkaW5nOiAyMHB4IDVweDtcbiAgICAgICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgICB9XG59XG5cbi5ibG9jayB7XG4gICAgJl9fY29udGVudCB7XG4gICAgICAgIG1pbi13aWR0aDogMzUwcHg7XG4gICAgICAgIGJhY2tncm91bmQtY29sb3I6ICMzNzM3Mzc7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICAgICAgbWFyZ2luOiAxMHB4IDAgMTVweCAwO1xuICAgICAgICBvdmVyZmxvdzogaGlkZGVuO1xuXG4gICAgICAgIEBtZWRpYSBzY3JlZW4gYW5kIChtYXgtd2lkdGg6IDQwMHB4KSB7XG4gICAgICAgICAgICBtaW4td2lkdGg6IDIwMHB4O1xuICAgICAgICB9XG4gICAgfVxufSIsIi5nYW1lIHtcbiAgY29sb3I6IHdoaXRlO1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjMEMwQzBDO1xuICBtaW4taGVpZ2h0OiAxMDB2aDtcbn1cbi5nYW1lX19hbnN3ZXIge1xuICBwb3NpdGlvbjogcmVsYXRpdmU7XG59XG5cbi5nYW1lLWNvbnRhaW5lciB7XG4gIG1heC13aWR0aDogMTE3MHB4O1xuICBtYXJnaW46IGF1dG87XG4gIHBhZGRpbmc6IDIwcHggMDtcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xufVxuQG1lZGlhIHNjcmVlbiBhbmQgKG1heC13aWR0aDogMTE5MHB4KSB7XG4gIC5nYW1lLWNvbnRhaW5lciB7XG4gICAgcGFkZGluZzogMjBweCA1cHg7XG4gICAgZmxleC1kaXJlY3Rpb246IGNvbHVtbjtcbiAgfVxufVxuXG4uYmxvY2tfX2NvbnRlbnQge1xuICBtaW4td2lkdGg6IDM1MHB4O1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjMzczNzM3O1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIG1hcmdpbjogMTBweCAwIDE1cHggMDtcbiAgb3ZlcmZsb3c6IGhpZGRlbjtcbn1cbkBtZWRpYSBzY3JlZW4gYW5kIChtYXgtd2lkdGg6IDQwMHB4KSB7XG4gIC5ibG9ja19fY29udGVudCB7XG4gICAgbWluLXdpZHRoOiAyMDBweDtcbiAgfVxufSJdfQ== */");
 
 /***/ }),
 
@@ -922,6 +975,8 @@ let GameComponent = class GameComponent {
         this.markerStats = {};
         this.answerDisabled = true;
         this.showAnswerModal = false;
+        this.gameEnd = false;
+        this.totalScore = 0;
     }
     onAnsverMapClick(point) {
         this.userPoint = point;
@@ -929,9 +984,9 @@ let GameComponent = class GameComponent {
         this.dataService.getDataByGeopoint(point.lng, point.lat).subscribe(data => {
             this.markerStats = {
                 display: true,
-                temp: data.main.temp,
-                pressure: data.main.pressure,
-                humidity: data.main.humidity,
+                temp: data.temp,
+                pressure: data.pressure,
+                humidity: data.humidity,
                 elevation: data.elevation.toFixed(1),
             };
             this.markerSelected();
@@ -942,31 +997,56 @@ let GameComponent = class GameComponent {
     }
     getStats(lat, lng) {
         this.dataService.getDataByGeopoint(lng, lat).subscribe(data => {
+            // this.stats = {
+            //   temp: data.main.temp,
+            //   pressure: data.main.pressure,
+            //   humidity: data.main.humidity,
+            //   elevation: data.elevation.toFixed(1),
+            // }
             this.stats = {
-                temp: data.main.temp,
-                pressure: data.main.pressure,
-                humidity: data.main.humidity,
+                temp: data.temp,
+                pressure: data.pressure,
+                humidity: data.humidity,
                 elevation: data.elevation.toFixed(1),
             };
         });
     }
     answer() {
         this.showAnswerModal = true;
+        this.answerDisabled = true;
         this.mapsAPILoader.load().then(() => {
-            console.log(Number(this.round.latitude), Number(this.round.longitude));
-            console.log(this.userPoint.lat, this.userPoint.lng);
+            document.documentElement.scrollTop = 0;
             const rightPoint = new google.maps.LatLng(Number(this.round.latitude), Number(this.round.longitude));
             const userPoint = new google.maps.LatLng(this.userPoint.lat, this.userPoint.lng);
             this.distance = google.maps.geometry.spherical.computeDistanceBetween(rightPoint, userPoint);
             this.score = ((this.distance <= 5000000 ? 5000000 - this.distance : 0) / 1000).toFixed(0);
+            this.gameService.addScore(this.score);
+            this.totalScore = this.gameService.getScore();
             console.log(this.distance);
         });
     }
     onNextRound() {
         this.gameService.nextRound();
+        if (this.gameService.checkEnd()) {
+            this.gameEnd = true;
+            console.log('end');
+        }
         this.round = this.gameService.getCurrenctRound();
+        this.getStats(this.round.latitude, this.round.longitude);
         this.showAnswerModal = false;
+        this.totalScore = this.gameService.getScore();
         this.userPoint = {};
+        this.markerStats = {};
+    }
+    onNewGame() {
+        this.gameService.startGame();
+        this.showAnswerModal = false;
+        this.gameEnd = false;
+        this.round = this.gameService.getCurrenctRound();
+        this.getStats(this.round.latitude, this.round.longitude);
+        this.totalScore = this.gameService.getScore();
+        this.userPoint = {};
+        this.markerStats = {};
     }
     ngOnInit() {
         if (!this.gameService.gameStarted) {
@@ -1003,7 +1083,7 @@ GameComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".header {\n  background-color: #373737;\n  height: 56px;\n  width: 100%;\n  color: white;\n}\n.header__logo {\n  height: 40px;\n  margin-top: 8px;\n}\n.header__user-data {\n  padding-top: 17px;\n  display: flex;\n  justify-content: space-around;\n}\n.header__score-wrap {\n  margin: 0 50px;\n}\n.header__score-label {\n  color: #BFBFBF;\n}\n.header-container {\n  max-width: 1170px;\n  margin: auto;\n  display: flex;\n  justify-content: space-between;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9oZWFkZXIvaGVhZGVyLmNvbXBvbmVudC5zY3NzIiwiaGVhZGVyL2hlYWRlci5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLHlCQUFBO0VBQ0EsWUFBQTtFQUNBLFdBQUE7RUFDQSxZQUFBO0FDQ0o7QURDSTtFQUNJLFlBQUE7RUFDQSxlQUFBO0FDQ1I7QURFSTtFQUNJLGlCQUFBO0VBQ0EsYUFBQTtFQUNBLDZCQUFBO0FDQVI7QURHSTtFQUNJLGNBQUE7QUNEUjtBRElJO0VBQ0ksY0FBQTtBQ0ZSO0FETUE7RUFDSSxpQkFBQTtFQUNBLFlBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNISiIsImZpbGUiOiJoZWFkZXIvaGVhZGVyLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiLmhlYWRlciB7XG4gICAgYmFja2dyb3VuZC1jb2xvcjogIzM3MzczNztcbiAgICBoZWlnaHQ6IDU2cHg7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgY29sb3I6IHdoaXRlO1xuXG4gICAgJl9fbG9nbyB7XG4gICAgICAgIGhlaWdodDogNDBweDtcbiAgICAgICAgbWFyZ2luLXRvcDogOHB4O1xuICAgIH1cblxuICAgICZfX3VzZXItZGF0YSB7XG4gICAgICAgIHBhZGRpbmctdG9wOiAxN3B4O1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWFyb3VuZDtcbiAgICB9XG5cbiAgICAmX19zY29yZS13cmFwIHtcbiAgICAgICAgbWFyZ2luOiAwIDUwcHg7XG4gICAgfVxuXG4gICAgJl9fc2NvcmUtbGFiZWwge1xuICAgICAgICBjb2xvcjogI0JGQkZCRjtcbiAgICB9XG59XG5cbi5oZWFkZXItY29udGFpbmVyIHtcbiAgICBtYXgtd2lkdGg6IDExNzBweDtcbiAgICBtYXJnaW46IGF1dG87XG4gICAgZGlzcGxheTogZmxleDtcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG59IiwiLmhlYWRlciB7XG4gIGJhY2tncm91bmQtY29sb3I6ICMzNzM3Mzc7XG4gIGhlaWdodDogNTZweDtcbiAgd2lkdGg6IDEwMCU7XG4gIGNvbG9yOiB3aGl0ZTtcbn1cbi5oZWFkZXJfX2xvZ28ge1xuICBoZWlnaHQ6IDQwcHg7XG4gIG1hcmdpbi10b3A6IDhweDtcbn1cbi5oZWFkZXJfX3VzZXItZGF0YSB7XG4gIHBhZGRpbmctdG9wOiAxN3B4O1xuICBkaXNwbGF5OiBmbGV4O1xuICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWFyb3VuZDtcbn1cbi5oZWFkZXJfX3Njb3JlLXdyYXAge1xuICBtYXJnaW46IDAgNTBweDtcbn1cbi5oZWFkZXJfX3Njb3JlLWxhYmVsIHtcbiAgY29sb3I6ICNCRkJGQkY7XG59XG5cbi5oZWFkZXItY29udGFpbmVyIHtcbiAgbWF4LXdpZHRoOiAxMTcwcHg7XG4gIG1hcmdpbjogYXV0bztcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xufSJdfQ== */");
+/* harmony default export */ __webpack_exports__["default"] = (".header {\n  background-color: #373737;\n  height: 56px;\n  width: 100%;\n  color: white;\n  font-size: 12px;\n}\n.header__logo {\n  height: 40px;\n  margin-top: 8px;\n}\n.header__user-data {\n  padding-top: 17px;\n  display: flex;\n  justify-content: space-around;\n}\n@media screen and (max-width: 1190px) {\n  .header__user-data {\n    padding-top: 20px;\n  }\n}\n.header__score-wrap {\n  margin: 0 50px;\n}\n@media screen and (max-width: 1190px) {\n  .header__score-wrap {\n    margin: 0 15px;\n  }\n}\n.header__score-label {\n  color: #BFBFBF;\n}\n.header-container {\n  max-width: 1170px;\n  margin: auto;\n  display: flex;\n  justify-content: space-between;\n}\n@media screen and (max-width: 1190px) {\n  .header-container {\n    padding: 0 40px;\n  }\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvaGVhZGVyL0M6XFxVc2Vyc1xcMTZtYmNcXEFwcERhdGFcXExvY2FsXFxUZW1wXFxjb2RleC10aGUtZG91YmxlLXJhaW5ib3ctc2VjdXJpdHktMDFhMjdiNDFcXGJha2Vyby9zcmNcXGFwcFxcaGVhZGVyXFxoZWFkZXIuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL2hlYWRlci9oZWFkZXIuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSx5QkFBQTtFQUNBLFlBQUE7RUFDQSxXQUFBO0VBQ0EsWUFBQTtFQUNBLGVBQUE7QUNDSjtBRENJO0VBQ0ksWUFBQTtFQUNBLGVBQUE7QUNDUjtBREVJO0VBQ0ksaUJBQUE7RUFDQSxhQUFBO0VBQ0EsNkJBQUE7QUNBUjtBRENRO0VBSko7SUFLUSxpQkFBQTtFQ0VWO0FBQ0Y7QURDSTtFQUNJLGNBQUE7QUNDUjtBREFRO0VBRko7SUFHUSxjQUFBO0VDR1Y7QUFDRjtBREFJO0VBQ0ksY0FBQTtBQ0VSO0FERUE7RUFDSSxpQkFBQTtFQUNBLFlBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNDSjtBREVJO0VBUEo7SUFRUSxlQUFBO0VDQ047QUFDRiIsImZpbGUiOiJzcmMvYXBwL2hlYWRlci9oZWFkZXIuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuaGVhZGVyIHtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMzczNzM3O1xuICAgIGhlaWdodDogNTZweDtcbiAgICB3aWR0aDogMTAwJTtcbiAgICBjb2xvcjogd2hpdGU7XG4gICAgZm9udC1zaXplOiAxMnB4O1xuXG4gICAgJl9fbG9nbyB7XG4gICAgICAgIGhlaWdodDogNDBweDtcbiAgICAgICAgbWFyZ2luLXRvcDogOHB4O1xuICAgIH1cblxuICAgICZfX3VzZXItZGF0YSB7XG4gICAgICAgIHBhZGRpbmctdG9wOiAxN3B4O1xuICAgICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWFyb3VuZDtcbiAgICAgICAgQG1lZGlhIHNjcmVlbiBhbmQgKG1heC13aWR0aDogMTE5MHB4KSB7XG4gICAgICAgICAgICBwYWRkaW5nLXRvcDogMjBweDtcbiAgICAgICAgfVxuICAgIH1cblxuICAgICZfX3Njb3JlLXdyYXAge1xuICAgICAgICBtYXJnaW46IDAgNTBweDtcbiAgICAgICAgQG1lZGlhIHNjcmVlbiBhbmQgKG1heC13aWR0aDogMTE5MHB4KSB7XG4gICAgICAgICAgICBtYXJnaW46IDAgMTVweDtcbiAgICAgICAgfVxuICAgIH1cblxuICAgICZfX3Njb3JlLWxhYmVsIHtcbiAgICAgICAgY29sb3I6ICNCRkJGQkY7XG4gICAgfVxufVxuXG4uaGVhZGVyLWNvbnRhaW5lciB7XG4gICAgbWF4LXdpZHRoOiAxMTcwcHg7XG4gICAgbWFyZ2luOiBhdXRvO1xuICAgIGRpc3BsYXk6IGZsZXg7XG4gICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuXG5cbiAgICBAbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiAxMTkwcHgpIHtcbiAgICAgICAgcGFkZGluZzogMCA0MHB4O1xuICAgIH1cbn0iLCIuaGVhZGVyIHtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzM3MzczNztcbiAgaGVpZ2h0OiA1NnB4O1xuICB3aWR0aDogMTAwJTtcbiAgY29sb3I6IHdoaXRlO1xuICBmb250LXNpemU6IDEycHg7XG59XG4uaGVhZGVyX19sb2dvIHtcbiAgaGVpZ2h0OiA0MHB4O1xuICBtYXJnaW4tdG9wOiA4cHg7XG59XG4uaGVhZGVyX191c2VyLWRhdGEge1xuICBwYWRkaW5nLXRvcDogMTdweDtcbiAgZGlzcGxheTogZmxleDtcbiAganVzdGlmeS1jb250ZW50OiBzcGFjZS1hcm91bmQ7XG59XG5AbWVkaWEgc2NyZWVuIGFuZCAobWF4LXdpZHRoOiAxMTkwcHgpIHtcbiAgLmhlYWRlcl9fdXNlci1kYXRhIHtcbiAgICBwYWRkaW5nLXRvcDogMjBweDtcbiAgfVxufVxuLmhlYWRlcl9fc2NvcmUtd3JhcCB7XG4gIG1hcmdpbjogMCA1MHB4O1xufVxuQG1lZGlhIHNjcmVlbiBhbmQgKG1heC13aWR0aDogMTE5MHB4KSB7XG4gIC5oZWFkZXJfX3Njb3JlLXdyYXAge1xuICAgIG1hcmdpbjogMCAxNXB4O1xuICB9XG59XG4uaGVhZGVyX19zY29yZS1sYWJlbCB7XG4gIGNvbG9yOiAjQkZCRkJGO1xufVxuXG4uaGVhZGVyLWNvbnRhaW5lciB7XG4gIG1heC13aWR0aDogMTE3MHB4O1xuICBtYXJnaW46IGF1dG87XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2Vlbjtcbn1cbkBtZWRpYSBzY3JlZW4gYW5kIChtYXgtd2lkdGg6IDExOTBweCkge1xuICAuaGVhZGVyLWNvbnRhaW5lciB7XG4gICAgcGFkZGluZzogMCA0MHB4O1xuICB9XG59Il19 */");
 
 /***/ }),
 
@@ -1031,6 +1111,12 @@ let HeaderComponent = class HeaderComponent {
     getUser() {
         this.user = this.gameService.getUser();
     }
+    get roundsTotalNumber() {
+        return this.gameService.getRoundsTotalNumber();
+    }
+    get currentRondNumber() {
+        return this.gameService.getCurrentRondNumber();
+    }
     ngOnInit() {
         this.getUser();
     }
@@ -1038,6 +1124,9 @@ let HeaderComponent = class HeaderComponent {
 HeaderComponent.ctorParameters = () => [
     { type: _game_service__WEBPACK_IMPORTED_MODULE_2__["GameService"] }
 ];
+tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
+    Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Input"])()
+], HeaderComponent.prototype, "totalScore", void 0);
 HeaderComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
     Object(_angular_core__WEBPACK_IMPORTED_MODULE_1__["Component"])({
         selector: 'app-header',
@@ -1063,28 +1152,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! tslib */ "./node_modules/tslib/tslib.es6.js");
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ "./node_modules/@angular/core/fesm2015/core.js");
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common/http */ "./node_modules/@angular/common/fesm2015/http.js");
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ "./node_modules/rxjs/_esm2015/index.js");
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs/operators */ "./node_modules/rxjs/_esm2015/operators/index.js");
-
-
 
 
 
 let OpenWeatherService = class OpenWeatherService {
     constructor(http) {
         this.http = http;
-        this.appId = "3266f6cee43fd792d469b260301721c1";
-        this.googleKey = "AIzaSyBe1z7-kcsUos92LHb3Qfq_km1WVLFrdtE";
     }
     getDataByGeopoint(lng, lat) {
-        let date = new Date();
-        return Object(rxjs__WEBPACK_IMPORTED_MODULE_3__["combineLatest"])(
-        // this.http.get(`http://api.openweathermap.org/pollution/v1/o3/${lat},${lng}/2019Z.json?appid=${this.appId}`),
-        this.http.get(`http://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lng}&appid=${this.appId}`), this.http.get(`https://maps.googleapis.com/maps/api/elevation/json?locations=${lat},${lng}&key=${this.googleKey}`)).pipe(Object(rxjs_operators__WEBPACK_IMPORTED_MODULE_4__["map"])(data => {
-            // console.log(data);
-            return Object.assign({}, data[0], { elevation: data[1]['results'][0].elevation });
-        }));
-        // this.http.get("https://maps.googleapis.com/maps/api/elevation/json?locations=${lat},&key=${this.googleKey}");
+        // let date = new Date();
+        // return combineLatest(
+        // ).pipe(
+        //   map(data => {
+        //     // console.log(data);
+        //     return { ...data[0], elevation: data[1]['results'][0].elevation };
+        //   }
+        //   )) as Observable<WeatherData>;
+        return this.http.get(`https://bakero.herokuapp.com/api/data?lng=${lng}&lat=${lat}`);
     }
 };
 OpenWeatherService.ctorParameters = () => [
@@ -1109,7 +1193,7 @@ OpenWeatherService = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".image {\n  width: 100%;\n  height: 250px;\n  background-size: cover;\n  border-radius: 5px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9xdWVzdGlvbi1pbWFnZS9xdWVzdGlvbi1pbWFnZS5jb21wb25lbnQuc2NzcyIsInF1ZXN0aW9uLWltYWdlL3F1ZXN0aW9uLWltYWdlLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0ksV0FBQTtFQUNBLGFBQUE7RUFDQSxzQkFBQTtFQUNBLGtCQUFBO0FDQ0oiLCJmaWxlIjoicXVlc3Rpb24taW1hZ2UvcXVlc3Rpb24taW1hZ2UuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuaW1hZ2Uge1xuICAgIHdpZHRoOiAxMDAlO1xuICAgIGhlaWdodDogMjUwcHg7XG4gICAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcbiAgICBib3JkZXItcmFkaXVzOiA1cHg7XG59IiwiLmltYWdlIHtcbiAgd2lkdGg6IDEwMCU7XG4gIGhlaWdodDogMjUwcHg7XG4gIGJhY2tncm91bmQtc2l6ZTogY292ZXI7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbn0iXX0= */");
+/* harmony default export */ __webpack_exports__["default"] = (".image {\n  width: 100%;\n  height: 250px;\n  background-size: cover;\n  border-radius: 5px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvcXVlc3Rpb24taW1hZ2UvQzpcXFVzZXJzXFwxNm1iY1xcQXBwRGF0YVxcTG9jYWxcXFRlbXBcXGNvZGV4LXRoZS1kb3VibGUtcmFpbmJvdy1zZWN1cml0eS0wMWEyN2I0MVxcYmFrZXJvL3NyY1xcYXBwXFxxdWVzdGlvbi1pbWFnZVxccXVlc3Rpb24taW1hZ2UuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL3F1ZXN0aW9uLWltYWdlL3F1ZXN0aW9uLWltYWdlLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0ksV0FBQTtFQUNBLGFBQUE7RUFDQSxzQkFBQTtFQUNBLGtCQUFBO0FDQ0oiLCJmaWxlIjoic3JjL2FwcC9xdWVzdGlvbi1pbWFnZS9xdWVzdGlvbi1pbWFnZS5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5pbWFnZSB7XG4gICAgd2lkdGg6IDEwMCU7XG4gICAgaGVpZ2h0OiAyNTBweDtcbiAgICBiYWNrZ3JvdW5kLXNpemU6IGNvdmVyO1xuICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbn0iLCIuaW1hZ2Uge1xuICB3aWR0aDogMTAwJTtcbiAgaGVpZ2h0OiAyNTBweDtcbiAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcbiAgYm9yZGVyLXJhZGl1czogNXB4O1xufSJdfQ== */");
 
 /***/ }),
 
@@ -1156,7 +1240,7 @@ QuestionImageComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ("agm-map {\n  height: 250px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9xdWVzdGlvbi1tYXAvcXVlc3Rpb24tbWFwLmNvbXBvbmVudC5zY3NzIiwicXVlc3Rpb24tbWFwL3F1ZXN0aW9uLW1hcC5jb21wb25lbnQuc2NzcyJdLCJuYW1lcyI6W10sIm1hcHBpbmdzIjoiQUFBQTtFQUNJLGFBQUE7QUNDSiIsImZpbGUiOiJxdWVzdGlvbi1tYXAvcXVlc3Rpb24tbWFwLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiYWdtLW1hcCB7XG4gICAgaGVpZ2h0OiAyNTBweDtcbn0iLCJhZ20tbWFwIHtcbiAgaGVpZ2h0OiAyNTBweDtcbn0iXX0= */");
+/* harmony default export */ __webpack_exports__["default"] = ("agm-map {\n  height: 250px;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvcXVlc3Rpb24tbWFwL0M6XFxVc2Vyc1xcMTZtYmNcXEFwcERhdGFcXExvY2FsXFxUZW1wXFxjb2RleC10aGUtZG91YmxlLXJhaW5ib3ctc2VjdXJpdHktMDFhMjdiNDFcXGJha2Vyby9zcmNcXGFwcFxccXVlc3Rpb24tbWFwXFxxdWVzdGlvbi1tYXAuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL3F1ZXN0aW9uLW1hcC9xdWVzdGlvbi1tYXAuY29tcG9uZW50LnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUE7RUFDSSxhQUFBO0FDQ0oiLCJmaWxlIjoic3JjL2FwcC9xdWVzdGlvbi1tYXAvcXVlc3Rpb24tbWFwLmNvbXBvbmVudC5zY3NzIiwic291cmNlc0NvbnRlbnQiOlsiYWdtLW1hcCB7XG4gICAgaGVpZ2h0OiAyNTBweDtcbn0iLCJhZ20tbWFwIHtcbiAgaGVpZ2h0OiAyNTBweDtcbn0iXX0= */");
 
 /***/ }),
 
@@ -1208,7 +1292,7 @@ QuestionMapComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".stats {\n  padding: 0 15px 15px 15px;\n}\n.stats__item {\n  margin-top: 15px;\n  display: flex;\n  justify-content: space-between;\n}\n.stats__value {\n  width: 30%;\n  text-align: left;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9xdWVzdGlvbi1zdGF0cy9xdWVzdGlvbi1zdGF0cy5jb21wb25lbnQuc2NzcyIsInF1ZXN0aW9uLXN0YXRzL3F1ZXN0aW9uLXN0YXRzLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0kseUJBQUE7QUNDSjtBREFJO0VBQ0ksZ0JBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNFUjtBRENJO0VBQ0ksVUFBQTtFQUNBLGdCQUFBO0FDQ1IiLCJmaWxlIjoicXVlc3Rpb24tc3RhdHMvcXVlc3Rpb24tc3RhdHMuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuc3RhdHMge1xuICAgIHBhZGRpbmc6IDAgMTVweCAxNXB4IDE1cHg7XG4gICAgJl9faXRlbSB7XG4gICAgICAgIG1hcmdpbi10b3A6IDE1cHg7XG4gICAgICAgIGRpc3BsYXk6IGZsZXg7XG4gICAgICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcbiAgICB9XG5cbiAgICAmX192YWx1ZSB7XG4gICAgICAgIHdpZHRoOiAzMCU7XG4gICAgICAgIHRleHQtYWxpZ246IGxlZnQ7XG4gICAgfVxufSIsIi5zdGF0cyB7XG4gIHBhZGRpbmc6IDAgMTVweCAxNXB4IDE1cHg7XG59XG4uc3RhdHNfX2l0ZW0ge1xuICBtYXJnaW4tdG9wOiAxNXB4O1xuICBkaXNwbGF5OiBmbGV4O1xuICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XG59XG4uc3RhdHNfX3ZhbHVlIHtcbiAgd2lkdGg6IDMwJTtcbiAgdGV4dC1hbGlnbjogbGVmdDtcbn0iXX0= */");
+/* harmony default export */ __webpack_exports__["default"] = (".stats {\n  padding: 0 15px 15px 15px;\n}\n.stats__item {\n  margin-top: 15px;\n  display: flex;\n  justify-content: space-between;\n}\n.stats__value {\n  width: 30%;\n  text-align: left;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvcXVlc3Rpb24tc3RhdHMvQzpcXFVzZXJzXFwxNm1iY1xcQXBwRGF0YVxcTG9jYWxcXFRlbXBcXGNvZGV4LXRoZS1kb3VibGUtcmFpbmJvdy1zZWN1cml0eS0wMWEyN2I0MVxcYmFrZXJvL3NyY1xcYXBwXFxxdWVzdGlvbi1zdGF0c1xccXVlc3Rpb24tc3RhdHMuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL3F1ZXN0aW9uLXN0YXRzL3F1ZXN0aW9uLXN0YXRzLmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0kseUJBQUE7QUNDSjtBREFJO0VBQ0ksZ0JBQUE7RUFDQSxhQUFBO0VBQ0EsOEJBQUE7QUNFUjtBRENJO0VBQ0ksVUFBQTtFQUNBLGdCQUFBO0FDQ1IiLCJmaWxlIjoic3JjL2FwcC9xdWVzdGlvbi1zdGF0cy9xdWVzdGlvbi1zdGF0cy5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5zdGF0cyB7XG4gICAgcGFkZGluZzogMCAxNXB4IDE1cHggMTVweDtcbiAgICAmX19pdGVtIHtcbiAgICAgICAgbWFyZ2luLXRvcDogMTVweDtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBzcGFjZS1iZXR3ZWVuO1xuICAgIH1cblxuICAgICZfX3ZhbHVlIHtcbiAgICAgICAgd2lkdGg6IDMwJTtcbiAgICAgICAgdGV4dC1hbGlnbjogbGVmdDtcbiAgICB9XG59IiwiLnN0YXRzIHtcbiAgcGFkZGluZzogMCAxNXB4IDE1cHggMTVweDtcbn1cbi5zdGF0c19faXRlbSB7XG4gIG1hcmdpbi10b3A6IDE1cHg7XG4gIGRpc3BsYXk6IGZsZXg7XG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2Vlbjtcbn1cbi5zdGF0c19fdmFsdWUge1xuICB3aWR0aDogMzAlO1xuICB0ZXh0LWFsaWduOiBsZWZ0O1xufSJdfQ== */");
 
 /***/ }),
 
@@ -1255,7 +1339,7 @@ QuestionStatsComponent = tslib__WEBPACK_IMPORTED_MODULE_0__["__decorate"]([
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = (".start {\n  background: url('bg.93438dfcb7848d21a1c8.png');\n  background-size: cover;\n  min-height: 100vh;\n}\n.start__login {\n  background-color: #373737;\n  width: 360px;\n  position: absolute;\n  top: calc(50% - 200px);\n  left: calc(50% - 180px);\n  padding: 40px 0;\n  border-radius: 10px;\n}\n.login__header {\n  text-align: center;\n  padding: 0 0 25px 0;\n}\n.login__label {\n  color: white;\n  text-align: center;\n  padding-bottom: 20px;\n  font-size: 24px;\n}\n.login__field {\n  text-align: center;\n}\n.login__input, .login__button {\n  width: 300px;\n  padding: 12px 20px;\n  border: none;\n  border-radius: 5px;\n  font-size: 18px;\n}\n.login__input {\n  background-color: #ffffff;\n}\n.login__button {\n  margin-top: 20px;\n  background-color: #F91010;\n  color: white;\n  cursor: pointer;\n}\n.login__tip {\n  width: 220px;\n  margin: 26px auto 0 auto;\n  text-align: center;\n  font-size: 14px;\n  color: #BFBFBF;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbIi9Vc2Vycy92bGFkL1Byb2plY3RzL1dFQi9iYWtlcm8vc3JjL2FwcC9zdGFydC9zdGFydC5jb21wb25lbnQuc2NzcyIsInN0YXJ0L3N0YXJ0LmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0ksOENBQUE7RUFDQSxzQkFBQTtFQUNBLGlCQUFBO0FDQ0o7QURDSTtFQUNJLHlCQUFBO0VBQ0EsWUFBQTtFQUVBLGtCQUFBO0VBQ0Esc0JBQUE7RUFDQSx1QkFBQTtFQUVBLGVBQUE7RUFDQSxtQkFBQTtBQ0RSO0FETUk7RUFDSSxrQkFBQTtFQUNBLG1CQUFBO0FDSFI7QURNSTtFQUNJLFlBQUE7RUFDQSxrQkFBQTtFQUNBLG9CQUFBO0VBQ0EsZUFBQTtBQ0pSO0FET0k7RUFDSSxrQkFBQTtBQ0xSO0FEUUk7RUFDSSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSxlQUFBO0FDTlI7QURTSTtFQUNJLHlCQUFBO0FDUFI7QURVSTtFQUNJLGdCQUFBO0VBQ0EseUJBQUE7RUFDQSxZQUFBO0VBQ0EsZUFBQTtBQ1JSO0FEV0k7RUFDSSxZQUFBO0VBQ0Esd0JBQUE7RUFFQSxrQkFBQTtFQUNBLGVBQUE7RUFDQSxjQUFBO0FDVlIiLCJmaWxlIjoic3RhcnQvc3RhcnQuY29tcG9uZW50LnNjc3MiLCJzb3VyY2VzQ29udGVudCI6WyIuc3RhcnQge1xuICAgIGJhY2tncm91bmQ6IHVybCgnLi8uLi8uLi9hc3NldHMvaW1nL2JnLnBuZycpO1xuICAgIGJhY2tncm91bmQtc2l6ZTogY292ZXI7XG4gICAgbWluLWhlaWdodDogMTAwdmg7XG5cbiAgICAmX19sb2dpbiB7XG4gICAgICAgIGJhY2tncm91bmQtY29sb3I6ICMzNzM3Mzc7XG4gICAgICAgIHdpZHRoOiAzNjBweDtcblxuICAgICAgICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gICAgICAgIHRvcDogY2FsYyg1MCUgLSAyMDBweCk7XG4gICAgICAgIGxlZnQ6IGNhbGMoNTAlIC0gMTgwcHgpO1xuXG4gICAgICAgIHBhZGRpbmc6IDQwcHggMDtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogMTBweDtcbiAgICB9XG59XG5cbi5sb2dpbiB7XG4gICAgJl9faGVhZGVyIHtcbiAgICAgICAgdGV4dC1hbGlnbjogY2VudGVyO1xuICAgICAgICBwYWRkaW5nOiAwIDAgMjVweCAwO1xuICAgIH1cblxuICAgICZfX2xhYmVsIHtcbiAgICAgICAgY29sb3I6IHdoaXRlO1xuICAgICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgICAgIHBhZGRpbmctYm90dG9tOiAyMHB4O1xuICAgICAgICBmb250LXNpemU6IDI0cHg7XG4gICAgfVxuXG4gICAgJl9fZmllbGQge1xuICAgICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgfVxuXG4gICAgJl9faW5wdXQsICZfX2J1dHRvbiB7XG4gICAgICAgIHdpZHRoOiAzMDBweDtcbiAgICAgICAgcGFkZGluZzogMTJweCAyMHB4O1xuICAgICAgICBib3JkZXI6IG5vbmU7XG4gICAgICAgIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgICAgICAgZm9udC1zaXplOiAxOHB4O1xuICAgIH1cblxuICAgICZfX2lucHV0IHtcbiAgICAgICAgYmFja2dyb3VuZC1jb2xvcjogI2ZmZmZmZjtcbiAgICB9XG5cbiAgICAmX19idXR0b24ge1xuICAgICAgICBtYXJnaW4tdG9wOiAyMHB4O1xuICAgICAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjRjkxMDEwO1xuICAgICAgICBjb2xvcjogd2hpdGU7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICB9XG5cbiAgICAmX190aXAge1xuICAgICAgICB3aWR0aDogMjIwcHg7XG4gICAgICAgIG1hcmdpbjogMjZweCBhdXRvIDAgYXV0bztcblxuICAgICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgICAgIGZvbnQtc2l6ZTogMTRweDtcbiAgICAgICAgY29sb3I6ICNCRkJGQkY7XG4gICAgfVxufVxuIiwiLnN0YXJ0IHtcbiAgYmFja2dyb3VuZDogdXJsKFwiLi8uLi8uLi9hc3NldHMvaW1nL2JnLnBuZ1wiKTtcbiAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcbiAgbWluLWhlaWdodDogMTAwdmg7XG59XG4uc3RhcnRfX2xvZ2luIHtcbiAgYmFja2dyb3VuZC1jb2xvcjogIzM3MzczNztcbiAgd2lkdGg6IDM2MHB4O1xuICBwb3NpdGlvbjogYWJzb2x1dGU7XG4gIHRvcDogY2FsYyg1MCUgLSAyMDBweCk7XG4gIGxlZnQ6IGNhbGMoNTAlIC0gMTgwcHgpO1xuICBwYWRkaW5nOiA0MHB4IDA7XG4gIGJvcmRlci1yYWRpdXM6IDEwcHg7XG59XG5cbi5sb2dpbl9faGVhZGVyIHtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xuICBwYWRkaW5nOiAwIDAgMjVweCAwO1xufVxuLmxvZ2luX19sYWJlbCB7XG4gIGNvbG9yOiB3aGl0ZTtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xuICBwYWRkaW5nLWJvdHRvbTogMjBweDtcbiAgZm9udC1zaXplOiAyNHB4O1xufVxuLmxvZ2luX19maWVsZCB7XG4gIHRleHQtYWxpZ246IGNlbnRlcjtcbn1cbi5sb2dpbl9faW5wdXQsIC5sb2dpbl9fYnV0dG9uIHtcbiAgd2lkdGg6IDMwMHB4O1xuICBwYWRkaW5nOiAxMnB4IDIwcHg7XG4gIGJvcmRlcjogbm9uZTtcbiAgYm9yZGVyLXJhZGl1czogNXB4O1xuICBmb250LXNpemU6IDE4cHg7XG59XG4ubG9naW5fX2lucHV0IHtcbiAgYmFja2dyb3VuZC1jb2xvcjogI2ZmZmZmZjtcbn1cbi5sb2dpbl9fYnV0dG9uIHtcbiAgbWFyZ2luLXRvcDogMjBweDtcbiAgYmFja2dyb3VuZC1jb2xvcjogI0Y5MTAxMDtcbiAgY29sb3I6IHdoaXRlO1xuICBjdXJzb3I6IHBvaW50ZXI7XG59XG4ubG9naW5fX3RpcCB7XG4gIHdpZHRoOiAyMjBweDtcbiAgbWFyZ2luOiAyNnB4IGF1dG8gMCBhdXRvO1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIGZvbnQtc2l6ZTogMTRweDtcbiAgY29sb3I6ICNCRkJGQkY7XG59Il19 */");
+/* harmony default export */ __webpack_exports__["default"] = (".start {\n  background: url('bg.93438dfcb7848d21a1c8.png');\n  background-size: cover;\n  min-height: 100vh;\n}\n.start__login {\n  background-color: #373737;\n  width: 360px;\n  position: absolute;\n  top: calc(50% - 200px);\n  left: calc(50% - 180px);\n  padding: 40px 0;\n  border-radius: 10px;\n}\n.login__header {\n  text-align: center;\n  padding: 0 0 25px 0;\n}\n.login__label {\n  color: white;\n  text-align: center;\n  padding-bottom: 20px;\n  font-size: 24px;\n}\n.login__field {\n  text-align: center;\n}\n.login__input, .login__button {\n  width: 300px;\n  padding: 12px 20px;\n  border: none;\n  border-radius: 5px;\n  font-size: 18px;\n}\n.login__input {\n  background-color: #ffffff;\n}\n.login__button {\n  margin-top: 20px;\n  background-color: #F91010;\n  color: white;\n  cursor: pointer;\n}\n.login__tip {\n  width: 220px;\n  margin: 26px auto 0 auto;\n  text-align: center;\n  font-size: 14px;\n  color: #BFBFBF;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbInNyYy9hcHAvc3RhcnQvQzpcXFVzZXJzXFwxNm1iY1xcQXBwRGF0YVxcTG9jYWxcXFRlbXBcXGNvZGV4LXRoZS1kb3VibGUtcmFpbmJvdy1zZWN1cml0eS0wMWEyN2I0MVxcYmFrZXJvL3NyY1xcYXBwXFxzdGFydFxcc3RhcnQuY29tcG9uZW50LnNjc3MiLCJzcmMvYXBwL3N0YXJ0L3N0YXJ0LmNvbXBvbmVudC5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0ksOENBQUE7RUFDQSxzQkFBQTtFQUNBLGlCQUFBO0FDQ0o7QURDSTtFQUNJLHlCQUFBO0VBQ0EsWUFBQTtFQUVBLGtCQUFBO0VBQ0Esc0JBQUE7RUFDQSx1QkFBQTtFQUVBLGVBQUE7RUFDQSxtQkFBQTtBQ0RSO0FETUk7RUFDSSxrQkFBQTtFQUNBLG1CQUFBO0FDSFI7QURNSTtFQUNJLFlBQUE7RUFDQSxrQkFBQTtFQUNBLG9CQUFBO0VBQ0EsZUFBQTtBQ0pSO0FET0k7RUFDSSxrQkFBQTtBQ0xSO0FEUUk7RUFDSSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSxZQUFBO0VBQ0Esa0JBQUE7RUFDQSxlQUFBO0FDTlI7QURTSTtFQUNJLHlCQUFBO0FDUFI7QURVSTtFQUNJLGdCQUFBO0VBQ0EseUJBQUE7RUFDQSxZQUFBO0VBQ0EsZUFBQTtBQ1JSO0FEV0k7RUFDSSxZQUFBO0VBQ0Esd0JBQUE7RUFFQSxrQkFBQTtFQUNBLGVBQUE7RUFDQSxjQUFBO0FDVlIiLCJmaWxlIjoic3JjL2FwcC9zdGFydC9zdGFydC5jb21wb25lbnQuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi5zdGFydCB7XG4gICAgYmFja2dyb3VuZDogdXJsKCcuLy4uLy4uL2Fzc2V0cy9pbWcvYmcucG5nJyk7XG4gICAgYmFja2dyb3VuZC1zaXplOiBjb3ZlcjtcbiAgICBtaW4taGVpZ2h0OiAxMDB2aDtcblxuICAgICZfX2xvZ2luIHtcbiAgICAgICAgYmFja2dyb3VuZC1jb2xvcjogIzM3MzczNztcbiAgICAgICAgd2lkdGg6IDM2MHB4O1xuXG4gICAgICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgICAgICAgdG9wOiBjYWxjKDUwJSAtIDIwMHB4KTtcbiAgICAgICAgbGVmdDogY2FsYyg1MCUgLSAxODBweCk7XG5cbiAgICAgICAgcGFkZGluZzogNDBweCAwO1xuICAgICAgICBib3JkZXItcmFkaXVzOiAxMHB4O1xuICAgIH1cbn1cblxuLmxvZ2luIHtcbiAgICAmX19oZWFkZXIge1xuICAgICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gICAgICAgIHBhZGRpbmc6IDAgMCAyNXB4IDA7XG4gICAgfVxuXG4gICAgJl9fbGFiZWwge1xuICAgICAgICBjb2xvcjogd2hpdGU7XG4gICAgICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICAgICAgcGFkZGluZy1ib3R0b206IDIwcHg7XG4gICAgICAgIGZvbnQtc2l6ZTogMjRweDtcbiAgICB9XG5cbiAgICAmX19maWVsZCB7XG4gICAgICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICB9XG5cbiAgICAmX19pbnB1dCwgJl9fYnV0dG9uIHtcbiAgICAgICAgd2lkdGg6IDMwMHB4O1xuICAgICAgICBwYWRkaW5nOiAxMnB4IDIwcHg7XG4gICAgICAgIGJvcmRlcjogbm9uZTtcbiAgICAgICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgICAgICBmb250LXNpemU6IDE4cHg7XG4gICAgfVxuXG4gICAgJl9faW5wdXQge1xuICAgICAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmZmZmO1xuICAgIH1cblxuICAgICZfX2J1dHRvbiB7XG4gICAgICAgIG1hcmdpbi10b3A6IDIwcHg7XG4gICAgICAgIGJhY2tncm91bmQtY29sb3I6ICNGOTEwMTA7XG4gICAgICAgIGNvbG9yOiB3aGl0ZTtcbiAgICAgICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIH1cblxuICAgICZfX3RpcCB7XG4gICAgICAgIHdpZHRoOiAyMjBweDtcbiAgICAgICAgbWFyZ2luOiAyNnB4IGF1dG8gMCBhdXRvO1xuXG4gICAgICAgIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICBjb2xvcjogI0JGQkZCRjtcbiAgICB9XG59XG4iLCIuc3RhcnQge1xuICBiYWNrZ3JvdW5kOiB1cmwoXCIuLy4uLy4uL2Fzc2V0cy9pbWcvYmcucG5nXCIpO1xuICBiYWNrZ3JvdW5kLXNpemU6IGNvdmVyO1xuICBtaW4taGVpZ2h0OiAxMDB2aDtcbn1cbi5zdGFydF9fbG9naW4ge1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjMzczNzM3O1xuICB3aWR0aDogMzYwcHg7XG4gIHBvc2l0aW9uOiBhYnNvbHV0ZTtcbiAgdG9wOiBjYWxjKDUwJSAtIDIwMHB4KTtcbiAgbGVmdDogY2FsYyg1MCUgLSAxODBweCk7XG4gIHBhZGRpbmc6IDQwcHggMDtcbiAgYm9yZGVyLXJhZGl1czogMTBweDtcbn1cblxuLmxvZ2luX19oZWFkZXIge1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIHBhZGRpbmc6IDAgMCAyNXB4IDA7XG59XG4ubG9naW5fX2xhYmVsIHtcbiAgY29sb3I6IHdoaXRlO1xuICB0ZXh0LWFsaWduOiBjZW50ZXI7XG4gIHBhZGRpbmctYm90dG9tOiAyMHB4O1xuICBmb250LXNpemU6IDI0cHg7XG59XG4ubG9naW5fX2ZpZWxkIHtcbiAgdGV4dC1hbGlnbjogY2VudGVyO1xufVxuLmxvZ2luX19pbnB1dCwgLmxvZ2luX19idXR0b24ge1xuICB3aWR0aDogMzAwcHg7XG4gIHBhZGRpbmc6IDEycHggMjBweDtcbiAgYm9yZGVyOiBub25lO1xuICBib3JkZXItcmFkaXVzOiA1cHg7XG4gIGZvbnQtc2l6ZTogMThweDtcbn1cbi5sb2dpbl9faW5wdXQge1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjZmZmZmZmO1xufVxuLmxvZ2luX19idXR0b24ge1xuICBtYXJnaW4tdG9wOiAyMHB4O1xuICBiYWNrZ3JvdW5kLWNvbG9yOiAjRjkxMDEwO1xuICBjb2xvcjogd2hpdGU7XG4gIGN1cnNvcjogcG9pbnRlcjtcbn1cbi5sb2dpbl9fdGlwIHtcbiAgd2lkdGg6IDIyMHB4O1xuICBtYXJnaW46IDI2cHggYXV0byAwIGF1dG87XG4gIHRleHQtYWxpZ246IGNlbnRlcjtcbiAgZm9udC1zaXplOiAxNHB4O1xuICBjb2xvcjogI0JGQkZCRjtcbn0iXX0= */");
 
 /***/ }),
 
@@ -1518,10 +1602,10 @@ Object(_angular_platform_browser_dynamic__WEBPACK_IMPORTED_MODULE_2__["platformB
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/vlad/Projects/WEB/bakero/src/main.ts */"./src/main.ts");
+module.exports = __webpack_require__(/*! C:\Users\16mbc\AppData\Local\Temp\codex-the-double-rainbow-security-01a27b41\bakero\src\main.ts */"./src/main.ts");
 
 
 /***/ })
 
 },[[0,"runtime","vendor"]]]);
-//# sourceMappingURL=main-es2015.c29bbead569fd67ef4f7.js.map
+//# sourceMappingURL=main-es2015.ba47185eb6c1d6d98018.js.map
