@@ -1,12 +1,15 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { GameService } from '../game.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-answer-popup',
   templateUrl: './answer-popup.component.html',
   styleUrls: ['./answer-popup.component.scss']
 })
 export class AnswerPopupComponent implements OnInit {
+  public readonly mapsAvailable = typeof google !== 'undefined' && !!google.maps?.Map;
 
   @Input()
   popupData = {

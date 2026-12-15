@@ -1,44 +1,46 @@
 <div class="game">
-    <app-answer-popup *ngIf="showAnswerModal" (onNewGame)="onNewGame()" (onNextLevel)="onNextRound()" [end] = "gameEnd" [popupData]="{right: {lat: round.latitude*1, lng: round.longitude*1}, user: userPoint, score: score}" [totalScore] = "totalScore" ></app-answer-popup>
-    <app-header [totalScore] = "totalScore"></app-header>
-    <div class="game-container">
-        <div class="game__question">
-            <div class="game__block block">
-                <div class="block__title">
-                    Surface photo
-                </div>
-                <div class="block__content">
-                    <app-question-image [img]="'./../../assets/img/' + round.photo"></app-question-image>
-                </div>
-            </div>
-            <div class="game__block block">
-                <div class="block__title">
-                    Satellite photo
-                </div>
-                <div class="block__content">
-                    <app-question-map [mapData]="{lat: round.latitude*1, lng: round.longitude*1}"></app-question-map>
-                </div>
-            </div>
-            <div class="game__block block">
-                <div class="block__title">
-                    Stats
-                </div>
-                <div class="block__content">
-                    <app-question-stats [stats]="stats"></app-question-stats>
-                </div>
-            </div>
+  @if (showAnswerModal) {
+    <app-answer-popup (onNewGame)="onNewGame()" (onNextLevel)="onNextRound()" [end] = "gameEnd" [popupData]="{right: {lat: round.latitude*1, lng: round.longitude*1}, user: userPoint, score: score}" [totalScore] = "totalScore" ></app-answer-popup>
+  }
+  <app-header [totalScore] = "totalScore"></app-header>
+  <div class="game-container">
+    <div class="game__question">
+      <div class="game__block block">
+        <div class="block__title">
+          Surface photo
         </div>
-        <div class="game__answer">
-            <app-answer-marker-stats [stats]="markerStats"></app-answer-marker-stats>
-            <div class="game__block block">
-                <div class="block__title">
-                    Map to answer
-                </div>
-                <div class="block__content">
-                    <app-answer-map [marker]="userPoint" (onMapClick)="onAnsverMapClick($event)"></app-answer-map>
-                </div>
-            </div>
-            <app-answer-button (click)="answer()" [disabled]="answerDisabled"></app-answer-button>
+        <div class="block__content">
+          <app-question-image [img]="'./../../assets/img/' + round.photo"></app-question-image>
         </div>
+      </div>
+      <div class="game__block block">
+        <div class="block__title">
+          Satellite photo
+        </div>
+        <div class="block__content">
+          <app-question-map [mapData]="{lat: round.latitude*1, lng: round.longitude*1}"></app-question-map>
+        </div>
+      </div>
+      <div class="game__block block">
+        <div class="block__title">
+          Stats
+        </div>
+        <div class="block__content">
+          <app-question-stats [stats]="stats"></app-question-stats>
+        </div>
+      </div>
     </div>
+    <div class="game__answer">
+      <app-answer-marker-stats [stats]="markerStats"></app-answer-marker-stats>
+      <div class="game__block block">
+        <div class="block__title">
+          Map to answer
+        </div>
+        <div class="block__content">
+          <app-answer-map [marker]="userPoint" (onMapClick)="onAnsverMapClick($event)"></app-answer-map>
+        </div>
+      </div>
+      <app-answer-button (click)="answer()" [disabled]="answerDisabled"></app-answer-button>
+    </div>
+  </div>
 </div>

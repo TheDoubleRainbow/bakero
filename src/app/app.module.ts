@@ -1,8 +1,8 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { NgModule } from '@angular/core';
+import { NgModule, provideZoneChangeDetection } from '@angular/core';
 
 import { AppRoutingModule } from './app-routing.module';
-import { AgmCoreModule } from '@agm/core';
+import { GoogleMapsModule } from '@angular/google-maps';
 
 import { AppComponent } from './app.component';
 import { StartComponent } from './start/start.component';
@@ -36,15 +36,12 @@ import { AnswerPopupComponent } from './answer-popup/answer-popup.component';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    AgmCoreModule.forRoot({
-      apiKey: (window as Window & { BAKERO_GOOGLE_MAPS_API_KEY?: string }).BAKERO_GOOGLE_MAPS_API_KEY || '',
-      libraries: ['geometry'],
-    }),
+    GoogleMapsModule,
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
   ],
-  providers: [FormBuilder],
+  providers: [FormBuilder, provideZoneChangeDetection()],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

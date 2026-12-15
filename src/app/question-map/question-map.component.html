@@ -1,13 +1,10 @@
-<agm-map    [disableDoubleClickZoom]="false" 
-            [disableDefaultUI]="false" 
-            [mapDraggable]="false" 
-            [clickableIcons]="false" 
-            [latitude]="mapData.lat" 
-            [longitude]="mapData.lng"
-            [streetViewControl]="false"
-            [zoomControl]="false"
-            mapTypeId="satellite"
-            [zoom]="6"
->
-    <agm-marker [latitude]="mapData.lat" [longitude]="mapData.lng"></agm-marker>
-</agm-map>
+@if (mapsAvailable) {
+  <google-map width="100%" height="100%"
+    [center]="mapData" [zoom]="6"
+  [options]="{ disableDoubleClickZoom: false, disableDefaultUI: false, draggable: false,
+    clickableIcons: false, streetViewControl: false, zoomControl: false, mapTypeId: 'satellite' }">
+    <map-marker [position]="mapData"></map-marker>
+  </google-map>
+} @else {
+  <p>Google Maps is currently unavailable.</p>
+}
