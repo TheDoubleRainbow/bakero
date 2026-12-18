@@ -1,5 +1,9 @@
-<agm-map [latitude]="mapData.lat" [longitude]="mapData.lng" mapTypeId="satellite" [zoom]="zoom"
-  (mapClick)="setMarker($event.coords.lat, $event.coords.lng)">
-  <agm-marker *ngIf="marker?.lat && marker?.lng" [latitude]="marker?.lat" [longitude]="marker?.lng">
-  </agm-marker>
-</agm-map>
+@if (mapsAvailable) {
+  <google-map width="100%" height="100%"
+    [center]="mapData" [options]="{ mapTypeId: 'satellite' }" [zoom]="zoom"
+    (mapClick)="$event.latLng && setMarker($event.latLng.lat(), $event.latLng.lng())">
+    @if (marker) {
+      <map-marker [position]="marker"></map-marker>
+    }
+  </google-map>
+}

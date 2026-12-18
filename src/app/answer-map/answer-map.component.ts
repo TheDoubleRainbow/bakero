@@ -1,12 +1,15 @@
-import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { OpenWeatherService } from '../open-weather.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-answer-map',
   templateUrl: './answer-map.component.html',
   styleUrls: ['./answer-map.component.scss']
 })
 export class AnswerMapComponent implements OnInit {
+  public readonly mapsAvailable = typeof google !== 'undefined' && !!google.maps?.Map;
 
   @Input()
   mapData = {

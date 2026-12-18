@@ -1,28 +1,36 @@
 <div class="popup-wrap">
   <div class="popup">
     <div class="map">
-      <agm-map [latitude]="popupData.right.lat" [longitude]="popupData.right.lng" mapTypeId="hybrid" [zoom]="4">
-        <agm-marker [latitude]="popupData.right.lat" [longitude]="popupData.right.lng" title="Right"></agm-marker>
-        <agm-marker [latitude]="popupData.user.lat" [longitude]="popupData.user.lng" title="Your"></agm-marker>
-        <agm-polyline strokeColor="red">
-          <agm-polyline-point [latitude]="popupData.right.lat" [longitude]="popupData.right.lng"> </agm-polyline-point>
-          <agm-polyline-point [latitude]="popupData.user.lat" [longitude]="popupData.user.lng"> </agm-polyline-point>
-        </agm-polyline>
-      </agm-map>
+      @if (mapsAvailable) {
+        <google-map width="100%" height="100%"
+          [center]="popupData.right" [options]="{ mapTypeId: 'hybrid' }" [zoom]="4">
+          <map-marker [position]="popupData.right" title="Right"></map-marker>
+          <map-marker [position]="popupData.user" title="Your"></map-marker>
+          <map-polyline [options]="{ strokeColor: 'red' }" [path]="[popupData.right, popupData.user]"></map-polyline>
+        </google-map>
+      }
     </div>
-    <div *ngIf="!end" class="score">
-      <span class="score-text">{{username}}, your score is</span> {{popupData.score}}
-    </div>
-    <div *ngIf="end" class="score">
-      <span class="score-text">{{username}}, your final score is</span> {{totalScore}}
-    </div>
+    @if (!end) {
+      <div class="score">
+        <span class="score-text">{{username}}, your score is</span> {{popupData.score}}
+      </div>
+    }
+    @if (end) {
+      <div class="score">
+        <span class="score-text">{{username}}, your final score is</span> {{totalScore}}
+      </div>
+    }
     <div class="controls">
-      <button *ngIf="!end" (click)="nextLevel()" class="next-round-btn">
-        Next round
-      </button>
-      <button *ngIf="end" (click)="newGame()" class="next-round-btn">
-        Play new game
-      </button>
+      @if (!end) {
+        <button (click)="nextLevel()" class="next-round-btn">
+          Next round
+        </button>
+      }
+      @if (end) {
+        <button (click)="newGame()" class="next-round-btn">
+          Play new game
+        </button>
+      }
     </div>
   </div>
 </div>

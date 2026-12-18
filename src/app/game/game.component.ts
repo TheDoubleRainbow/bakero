@@ -1,18 +1,18 @@
-import { Component, OnInit, Output, EventEmitter } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, Output, EventEmitter } from '@angular/core';
 import { OpenWeatherService } from '../open-weather.service';
 import { GameService } from '../game.service';
-import { MapsAPILoader } from '@agm/core';
-declare var google;
 
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
   selector: 'app-game',
   templateUrl: './game.component.html',
   styleUrls: ['./game.component.scss']
 })
 export class GameComponent implements OnInit {
 
-  constructor(private dataService: OpenWeatherService, private gameService: GameService, private mapsAPILoader: MapsAPILoader) { }
+  constructor(private dataService: OpenWeatherService, private gameService: GameService) { }
 
   public stats = {
     // temp: 23,
@@ -76,18 +76,17 @@ export class GameComponent implements OnInit {
   }
 
   answer(){
+    if (!this.userPoint || typeof google === 'undefined' || !google.maps.geometry) return;
     this.showAnswerModal = true;
     this.answerDisabled = true;
-    this.mapsAPILoader.load().then(() => {
-      document.documentElement.scrollTop = 0;
-      const rightPoint = new google.maps.LatLng(Number(this.round.latitude), Number(this.round.longitude));
-      const userPoint = new google.maps.LatLng(this.userPoint.lat, this.userPoint.lng);
-      this.distance = google.maps.geometry.spherical.computeDistanceBetween(rightPoint, userPoint);
-      this.score = ((this.distance <= 5000000 ?  5000000 - this.distance : 0)/1000).toFixed(0);
-      this.gameService.addScore(this.score);
-      this.totalScore = this.gameService.getScore();
-      console.log(this.distance);
-    });
+    document.documentElement.scrollTop = 0;
+    const rightPoint = new google.maps.LatLng(Number(this.round.latitude), Number(this.round.longitude));
+    const userPoint = new google.maps.LatLng(this.userPoint.lat, this.userPoint.lng);
+    this.distance = google.maps.geometry.spherical.computeDistanceBetween(rightPoint, userPoint);
+    this.score = ((this.distance <= 5000000 ?  5000000 - this.distance : 0)/1000).toFixed(0);
+    this.gameService.addScore(this.score);
+    this.totalScore = this.gameService.getScore();
+
 
   }
 
